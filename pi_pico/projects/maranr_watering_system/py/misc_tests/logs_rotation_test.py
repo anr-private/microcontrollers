@@ -16,7 +16,6 @@
 # does not support any kind of keyboard input.
 #    - mpremote run logs_removal_test.py
 
-
 import os
 import sys
 
@@ -86,19 +85,19 @@ def perform_test(opts: _Options) -> None:
 
     remove_subdir(LOGS_DIR_PATH)
 
-    print(f"ZLOGSROT$89 {LOG_PARAMETERS_SELECTOR=}")
-    print(f"ZLOGSROT$90 {LOGS_DIR_PATH=}")
+    print(f"ZLOGSROT$88 {LOG_PARAMETERS_SELECTOR=}")
+    print(f"ZLOGSROT$89 {LOGS_DIR_PATH=}")
 
     llc = LemLogControl.configure_logger(LOGS_DIR_PATH, LOG_PARAMETERS_SELECTOR)
 
-    print(f"ZLOGSROT$94 LemLogControl: {llc}")
+    print(f"ZLOGSROT$93 LemLogControl: {llc}")
 
     llft = llc.ZgetLemLogFileTable()
 
     r = llc.get_logs_totals(include_currently_open_file=True)
-    print(f"ZLOGSROT$99 Initial values: {r=}")
+    print(f"ZLOGSROT$98 Initial values: {r=}")
     num_extant_files, extant_logfile_fsize, log_file_table_size = r
-    print(f"ZLOGSROT$101 Initial values: {num_extant_files=}  {extant_logfile_fsize=}  {log_file_table_size=}")
+    print(f"ZLOGSROT$100 Initial values: {num_extant_files=}  {extant_logfile_fsize=}  {log_file_table_size=}")
     prev_num_extant_files = num_extant_files
     num_files_created = 0
     prev_biased_freespace = 0
@@ -108,30 +107,30 @@ def perform_test(opts: _Options) -> None:
         biased_freespace = llft._get_biased_filesystem_freespace()
 
         r = llc.get_logs_totals(include_currently_open_file=True)
-        ###print(f"ZLOGSROT$111 {r=}")
+        ###print(f"ZLOGSROT$110 {r=}")
         num_extant_files, extant_logfile_fsize, log_file_table_size = r
 
         if biased_freespace != prev_biased_freespace:
-            print(f"ZLOGSROT$115 {num_extant_files=:3d} prev={prev_num_extant_files:3d} "+\
+            print(f"ZLOGSROT$114 {num_extant_files=:3d} prev={prev_num_extant_files:3d} "+\
                   f"extantLogFsize={extant_logfile_fsize:6d}         "+\
                   f"{log_file_table_size=:7d}  {llft._get_biased_filesystem_freespace()=:6d}")
             prev_biased_freespace = biased_freespace
 
-        #print(f"ZLOGSROT$120 {num_extant_files=} prev={prev_num_extant_files} "+\
+        #print(f"ZLOGSROT$119 {num_extant_files=} prev={prev_num_extant_files} "+\
         #      f"extantLogFsize={extant_logfile_fsize}         {log_file_table_size=}")
 
-        #print(f"ZLOGSROT$123 {num_extant_files=} prev={prev_num_extant_files}  "+
+        #print(f"ZLOGSROT$122 {num_extant_files=} prev={prev_num_extant_files}  "+
         #    f"      biased_freesp={llft._get_biased_filesystem_freespace()}")
 
         if prev_num_extant_files < num_extant_files:
             num_files_created += 1
             prev_num_extant_files = num_extant_files
-            print(f"ZLOGSROT$129 {num_files_created=}")
+            print(f"ZLOGSROT$128 {num_files_created=}")
             if num_files_created >= 10:
                 break
 
         line_ctr += 1
-        llc.log_one_line(f"ZLOGSROT$134 Line {line_ctr:7d} ABCDEFHIJKLMNOPQRSTUVWXYZ abcdefhijklmnopqrstuvwxyz")
+        llc.log_one_line(f"ZLOGSROT$133 Line {line_ctr:7d} ABCDEFHIJKLMNOPQRSTUVWXYZ abcdefhijklmnopqrstuvwxyz")
 
         if line_ctr >= 3000000:
             break
@@ -158,7 +157,7 @@ def parse_options(args):
         arg = args[argidx]; argidx += 1
         if arg in ("--Zoptions", "--zoptions", "--debugOptions"):
             opts.debugOptions = True
-            print(f"ZLOGSROT$161 DEBUG-OPTIONS ENABLED  {args=}")
+            print(f"ZLOGSROT$160 DEBUG-OPTIONS ENABLED  {args=}")
             break
 
     argidx = 0
@@ -166,20 +165,20 @@ def parse_options(args):
 
         arg = args[argidx]; argidx += 1
 
-        print(f"ZLOGSROT$169  {arg=!r}")
+        print(f"ZLOGSROT$168  {arg=!r}")
 
         if arg.startswith("--"):
             opt = arg[2:]
         elif arg.startswith("-"):
             opt = arg[1:]
         else:
-            print(f"ZLOGSROT$176 NOT AN OPT {arg=!r} - add to 'other_items")
+            print(f"ZLOGSROT$175 NOT AN OPT {arg=!r} - add to 'other_items")
             opts.other_items.append(arg)
             continue
 
         optLc = opt.lower()
         del arg
-        print(f"ZLOGSROT$182  {optLc=!r}")
+        print(f"ZLOGSROT$181  {optLc=!r}")
 
         if optLc in ("help","h"):
             print(HELP_INFO)
@@ -207,7 +206,7 @@ def parse_options(args):
             # opts.dataSets.append(ival)
 
         else:
-            s = f"ZLOGSROT$210 *ERROR* Unknown option '{opt}'"
+            s = f"ZLOGSROT$209 *ERROR* Unknown option '{opt}'"
             raise RuntimeError(s)
 
     return opts
@@ -241,14 +240,14 @@ def run_options_tests():
 ###  MAIN  ####################################################
 
 def main(args):
-    print(f"ZLOGSROT$244 MAIN: {args=}")
+    print(f"ZLOGSROT$243 MAIN: {args=}")
     opts = parse_options(args)
 
     global V, VV, DEBUG
     V = opts.verbose or opts.veryverbose
     VV = opts.veryverbose
     DEBUG = opts.debug
-    if V: print(f"ZLOGSROT$251  {V=} VeryV={VV}  {DEBUG=}")
+    if V: print(f"ZLOGSROT$250  {V=} VeryV={VV}  {DEBUG=}")
 
     perform_test(opts)
 
