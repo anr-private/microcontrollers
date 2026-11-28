@@ -111,28 +111,33 @@ def perform_test(opts: _Options) -> None:
         num_extant_files, extant_logfile_fsize, log_file_table_size = r
 
         if biased_freespace != prev_biased_freespace:
-            print(f"ZLOGSROT$114 {num_extant_files=:3d} prev={prev_num_extant_files:3d} "+\
-                  f"extantLogFsize={extant_logfile_fsize:6d}         "+\
-                  f"{log_file_table_size=:7d}  {llft._get_biased_filesystem_freespace()=:6d}")
+            print(f"ZLOGSROT$114 "+
+                  f"{num_extant_files=:3d} prev={prev_num_extant_files:3d} "+
+                  f"extantLogFsize={extant_logfile_fsize:7d} "+
+                  ""+  #f"        "+
+                  f"{log_file_table_size=:2d}  "+
+                  f"biased_freespace={llft._get_biased_filesystem_freespace():6d}"+
+                  "")
             prev_biased_freespace = biased_freespace
 
-        #print(f"ZLOGSROT$119 {num_extant_files=} prev={prev_num_extant_files} "+\
+        #print(f"ZLOGSROT$123 {num_extant_files=} prev={prev_num_extant_files} "+\
         #      f"extantLogFsize={extant_logfile_fsize}         {log_file_table_size=}")
 
-        #print(f"ZLOGSROT$122 {num_extant_files=} prev={prev_num_extant_files}  "+
+        #print(f"ZLOGSROT$126 {num_extant_files=} prev={prev_num_extant_files}  "+
         #    f"      biased_freesp={llft._get_biased_filesystem_freespace()}")
 
         if prev_num_extant_files < num_extant_files:
             num_files_created += 1
             prev_num_extant_files = num_extant_files
-            print(f"ZLOGSROT$128 {num_files_created=}")
+            print(f"ZLOGSROT$132 {num_files_created=}")
             if num_files_created >= 10:
                 break
 
         line_ctr += 1
-        llc.log_one_line(f"ZLOGSROT$133 Line {line_ctr:7d} ABCDEFHIJKLMNOPQRSTUVWXYZ abcdefhijklmnopqrstuvwxyz")
+        llc.log_one_line(f"ZLOGSROT$137 Line {line_ctr:7d} ABCDEFHIJKLMNOPQRSTUVWXYZ abcdefhijklmnopqrstuvwxyz")
 
         if line_ctr >= 3000000:
+            print(f"ZLOGSROT$140 STOP: reached line counter limit {line_ctr=}")
             break
 
 
@@ -157,7 +162,7 @@ def parse_options(args):
         arg = args[argidx]; argidx += 1
         if arg in ("--Zoptions", "--zoptions", "--debugOptions"):
             opts.debugOptions = True
-            print(f"ZLOGSROT$160 DEBUG-OPTIONS ENABLED  {args=}")
+            print(f"ZLOGSROT$165 DEBUG-OPTIONS ENABLED  {args=}")
             break
 
     argidx = 0
@@ -165,20 +170,20 @@ def parse_options(args):
 
         arg = args[argidx]; argidx += 1
 
-        print(f"ZLOGSROT$168  {arg=!r}")
+        print(f"ZLOGSROT$173  {arg=!r}")
 
         if arg.startswith("--"):
             opt = arg[2:]
         elif arg.startswith("-"):
             opt = arg[1:]
         else:
-            print(f"ZLOGSROT$175 NOT AN OPT {arg=!r} - add to 'other_items")
+            print(f"ZLOGSROT$180 NOT AN OPT {arg=!r} - add to 'other_items")
             opts.other_items.append(arg)
             continue
 
         optLc = opt.lower()
         del arg
-        print(f"ZLOGSROT$181  {optLc=!r}")
+        print(f"ZLOGSROT$186  {optLc=!r}")
 
         if optLc in ("help","h"):
             print(HELP_INFO)
@@ -206,7 +211,7 @@ def parse_options(args):
             # opts.dataSets.append(ival)
 
         else:
-            s = f"ZLOGSROT$209 *ERROR* Unknown option '{opt}'"
+            s = f"ZLOGSROT$214 *ERROR* Unknown option '{opt}'"
             raise RuntimeError(s)
 
     return opts
@@ -240,14 +245,14 @@ def run_options_tests():
 ###  MAIN  ####################################################
 
 def main(args):
-    print(f"ZLOGSROT$243 MAIN: {args=}")
+    print(f"ZLOGSROT$248 MAIN: {args=}")
     opts = parse_options(args)
 
     global V, VV, DEBUG
     V = opts.verbose or opts.veryverbose
     VV = opts.veryverbose
     DEBUG = opts.debug
-    if V: print(f"ZLOGSROT$250  {V=} VeryV={VV}  {DEBUG=}")
+    if V: print(f"ZLOGSROT$255  {V=} VeryV={VV}  {DEBUG=}")
 
     perform_test(opts)
 
