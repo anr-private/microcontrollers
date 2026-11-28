@@ -1,0 +1,290 @@
+>>> %Run -c $EDITOR_CONTENT
+
+MPY: soft reboot
+ZLOGSROT$244 MAIN: args=[]
+ZLOGSROT$84 PERFORM TEST   opts=_Options[other_items=[],verbose=False,debug=False,veryverbose=False,debugOptions=False]
+ZLOGSROT$89 LOG_PARAMETERS_SELECTOR=zlogsrot_pico
+ZLOGSROT$90 logs_dir=LOGS_ROTATION_TEST
+LEMLC$80 ****** REGISTER OURSELF  ************
+LEMLC$82 our_simplified_class_name=LemLogControl
+LEMLGR$25 init self.class_name='LemLogControl' logging_enabled_initially=True
+ZLOGSROT$94 LemLogControl: LemLogControl[default_logging=True,registry.len=1,logging_overrides.len=0]
+ZLOGSROT$99 Initial values: r=(1, 0, 0)
+ZLOGSROT$101 Initial values: num_extant_files=1  extant_logfile_fsize=0  log_file_table_size=0
+ZLOGSROT$115 num_extant_files=  1 prev=  1 extantLogFsize=     0         log_file_table_size=      0  llft._get_biased_filesystem_freespace()=1900544
+LLFT$436 ___________________ BEFORE OPENING FILE: 1900544
+LLFT$836  log_files_subdir='LOGS_ROTATION_TEST'
+LLFT$839 _determine_biggest_existing_log_fname_extension_value fname_ext_values=[]
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.010'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.010'
+LLFT$704 DUMP LOG-FILE-TABLE:  the table is empty  from-LLFT$460
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=-16384:  1884160 - 1900544
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1884160 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1884160 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files=  1 prev=  1 extantLogFsize=   328         log_file_table_size=      0  llft._get_biased_filesystem_freespace()=1884160
+ZLOGSROT$115 num_extant_files=  1 prev=  1 extantLogFsize=   562         log_file_table_size=      0  llft._get_biased_filesystem_freespace()=1880064
+ZLOGSROT$115 num_extant_files=  1 prev=  1 extantLogFsize=  4150         log_file_table_size=      0  llft._get_biased_filesystem_freespace()=1875968
+ZLOGSROT$115 num_extant_files=  1 prev=  1 extantLogFsize=  8206         log_file_table_size=      0  llft._get_biased_filesystem_freespace()=1871872
+ZLOGSROT$115 num_extant_files=  1 prev=  1 extantLogFsize= 12340         log_file_table_size=      0  llft._get_biased_filesystem_freespace()=1867776
+ZLOGSROT$115 num_extant_files=  1 prev=  1 extantLogFsize= 16396         log_file_table_size=      0  llft._get_biased_filesystem_freespace()=1863680
+ZLOGSROT$115 num_extant_files=  1 prev=  1 extantLogFsize= 20530         log_file_table_size=      0  llft._get_biased_filesystem_freespace()=1859584
+ZLOGSROT$115 num_extant_files=  1 prev=  1 extantLogFsize= 24586         log_file_table_size=      0  llft._get_biased_filesystem_freespace()=1855488
+LLFT$389  curr log size > MAX curr=25054 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25054              'LOGS_ROTATION_TEST/mws_log.010'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.010', 25157, 1) TableSize now=1
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1)]
+ZLOGSROT$129 num_files_created=1
+LLFT$436 ___________________ BEFORE OPENING FILE: 1855488
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.011'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.011'
++++  LOG FILE TABLE  Dump  +++++++++++  from-LLFT$460  ++++++++++++++++++++++++++  LLFT$709
+                           LOGS_ROTATION_TEST
+LLFT$730   mws_log.010       25157 EXTANT
++++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$739
+
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=0:  1855488 - 1855488
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1855488 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1855488 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files=  2 prev=  2 extantLogFsize= 25676         log_file_table_size=      1  llft._get_biased_filesystem_freespace()=1851392
+ZLOGSROT$115 num_extant_files=  2 prev=  2 extantLogFsize= 29264         log_file_table_size=      1  llft._get_biased_filesystem_freespace()=1847296
+ZLOGSROT$115 num_extant_files=  2 prev=  2 extantLogFsize= 33398         log_file_table_size=      1  llft._get_biased_filesystem_freespace()=1843200
+ZLOGSROT$115 num_extant_files=  2 prev=  2 extantLogFsize= 37454         log_file_table_size=      1  llft._get_biased_filesystem_freespace()=1839104
+ZLOGSROT$115 num_extant_files=  2 prev=  2 extantLogFsize= 41588         log_file_table_size=      1  llft._get_biased_filesystem_freespace()=1835008
+ZLOGSROT$115 num_extant_files=  2 prev=  2 extantLogFsize= 45644         log_file_table_size=      1  llft._get_biased_filesystem_freespace()=1830912
+ZLOGSROT$115 num_extant_files=  2 prev=  2 extantLogFsize= 49778         log_file_table_size=      1  llft._get_biased_filesystem_freespace()=1826816
+LLFT$389  curr log size > MAX curr=25011 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25011              'LOGS_ROTATION_TEST/mws_log.011'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1) TableSize now=2
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1), ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1)]
+ZLOGSROT$129 num_files_created=2
+LLFT$436 ___________________ BEFORE OPENING FILE: 1826816
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.012'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.012'
++++  LOG FILE TABLE  Dump  +++++++++++  from-LLFT$460  ++++++++++++++++++++++++++  LLFT$709
+                           LOGS_ROTATION_TEST
+LLFT$730   mws_log.010       25157 EXTANT
+LLFT$730   mws_log.011       25114 EXTANT
++++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$739
+
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=0:  1826816 - 1826816
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1826816 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1826816 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files=  3 prev=  3 extantLogFsize= 50832         log_file_table_size=      2  llft._get_biased_filesystem_freespace()=1822720
+ZLOGSROT$115 num_extant_files=  3 prev=  3 extantLogFsize= 54420         log_file_table_size=      2  llft._get_biased_filesystem_freespace()=1818624
+ZLOGSROT$115 num_extant_files=  3 prev=  3 extantLogFsize= 58476         log_file_table_size=      2  llft._get_biased_filesystem_freespace()=1814528
+ZLOGSROT$115 num_extant_files=  3 prev=  3 extantLogFsize= 62610         log_file_table_size=      2  llft._get_biased_filesystem_freespace()=1810432
+ZLOGSROT$115 num_extant_files=  3 prev=  3 extantLogFsize= 66666         log_file_table_size=      2  llft._get_biased_filesystem_freespace()=1806336
+ZLOGSROT$115 num_extant_files=  3 prev=  3 extantLogFsize= 70800         log_file_table_size=      2  llft._get_biased_filesystem_freespace()=1802240
+ZLOGSROT$115 num_extant_files=  3 prev=  3 extantLogFsize= 74856         log_file_table_size=      2  llft._get_biased_filesystem_freespace()=1798144
+LLFT$389  curr log size > MAX curr=25053 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25053              'LOGS_ROTATION_TEST/mws_log.012'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.012', 25156, 1) TableSize now=3
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1), ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1), ('LOGS_ROTATION_TEST/mws_log.012', 25156, 1)]
+ZLOGSROT$129 num_files_created=3
+LLFT$436 ___________________ BEFORE OPENING FILE: 1798144
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.013'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.013'
++++  LOG FILE TABLE  Dump  +++++++++++  from-LLFT$460  ++++++++++++++++++++++++++  LLFT$709
+                           LOGS_ROTATION_TEST
+LLFT$730   mws_log.010       25157 EXTANT
+LLFT$730   mws_log.011       25114 EXTANT
+LLFT$730   mws_log.012       25156 EXTANT
++++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$739
+
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=0:  1798144 - 1798144
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1798144 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1798144 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files=  4 prev=  4 extantLogFsize= 76030         log_file_table_size=      3  llft._get_biased_filesystem_freespace()=1794048
+ZLOGSROT$115 num_extant_files=  4 prev=  4 extantLogFsize= 79540         log_file_table_size=      3  llft._get_biased_filesystem_freespace()=1789952
+ZLOGSROT$115 num_extant_files=  4 prev=  4 extantLogFsize= 83674         log_file_table_size=      3  llft._get_biased_filesystem_freespace()=1785856
+ZLOGSROT$115 num_extant_files=  4 prev=  4 extantLogFsize= 87730         log_file_table_size=      3  llft._get_biased_filesystem_freespace()=1781760
+ZLOGSROT$115 num_extant_files=  4 prev=  4 extantLogFsize= 91864         log_file_table_size=      3  llft._get_biased_filesystem_freespace()=1777664
+ZLOGSROT$115 num_extant_files=  4 prev=  4 extantLogFsize= 95920         log_file_table_size=      3  llft._get_biased_filesystem_freespace()=1773568
+ZLOGSROT$115 num_extant_files=  4 prev=  4 extantLogFsize= 99976         log_file_table_size=      3  llft._get_biased_filesystem_freespace()=1769472
+LLFT$389  curr log size > MAX curr=25017 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25017              'LOGS_ROTATION_TEST/mws_log.013'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.013', 25120, 1) TableSize now=4
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1), ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1), ('LOGS_ROTATION_TEST/mws_log.012', 25156, 1), ('LOGS_ROTATION_TEST/mws_log.013', 25120, 1)]
+ZLOGSROT$129 num_files_created=4
+LLFT$436 ___________________ BEFORE OPENING FILE: 1769472
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.014'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.014'
++++  LOG FILE TABLE  Dump  +++++++++++  from-LLFT$460  ++++++++++++++++++++++++++  LLFT$709
+                           LOGS_ROTATION_TEST
+LLFT$730   mws_log.010       25157 EXTANT
+LLFT$730   mws_log.011       25114 EXTANT
+LLFT$730   mws_log.012       25156 EXTANT
+LLFT$730   mws_log.013       25120 EXTANT
++++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$739
+
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=0:  1769472 - 1769472
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1769472 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1769472 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files=  5 prev=  5 extantLogFsize=101192         log_file_table_size=      4  llft._get_biased_filesystem_freespace()=1765376
+ZLOGSROT$115 num_extant_files=  5 prev=  5 extantLogFsize=104702         log_file_table_size=      4  llft._get_biased_filesystem_freespace()=1761280
+ZLOGSROT$115 num_extant_files=  5 prev=  5 extantLogFsize=108758         log_file_table_size=      4  llft._get_biased_filesystem_freespace()=1757184
+ZLOGSROT$115 num_extant_files=  5 prev=  5 extantLogFsize=112892         log_file_table_size=      4  llft._get_biased_filesystem_freespace()=1753088
+ZLOGSROT$115 num_extant_files=  5 prev=  5 extantLogFsize=116948         log_file_table_size=      4  llft._get_biased_filesystem_freespace()=1748992
+ZLOGSROT$115 num_extant_files=  5 prev=  5 extantLogFsize=121004         log_file_table_size=      4  llft._get_biased_filesystem_freespace()=1744896
+ZLOGSROT$115 num_extant_files=  5 prev=  5 extantLogFsize=125138         log_file_table_size=      4  llft._get_biased_filesystem_freespace()=1740800
+LLFT$389  curr log size > MAX curr=25059 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25059              'LOGS_ROTATION_TEST/mws_log.014'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.014', 25162, 1) TableSize now=5
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1), ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1), ('LOGS_ROTATION_TEST/mws_log.012', 25156, 1), ('LOGS_ROTATION_TEST/mws_log.013', 25120, 1), ('LOGS_ROTATION_TEST/mws_log.014', 25162, 1)]
+ZLOGSROT$129 num_files_created=5
+LLFT$436 ___________________ BEFORE OPENING FILE: 1740800
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.015'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.015'
++++  LOG FILE TABLE  Dump  +++++++++++  from-LLFT$460  ++++++++++++++++++++++++++  LLFT$709
+                           LOGS_ROTATION_TEST
+LLFT$730   mws_log.010       25157 EXTANT
+LLFT$730   mws_log.011       25114 EXTANT
+LLFT$730   mws_log.012       25156 EXTANT
+LLFT$730   mws_log.013       25120 EXTANT
+LLFT$730   mws_log.014       25162 EXTANT
++++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$739
+
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=0:  1740800 - 1740800
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1740800 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1740800 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files=  6 prev=  6 extantLogFsize=126396         log_file_table_size=      5  llft._get_biased_filesystem_freespace()=1736704
+ZLOGSROT$115 num_extant_files=  6 prev=  6 extantLogFsize=129828         log_file_table_size=      5  llft._get_biased_filesystem_freespace()=1732608
+ZLOGSROT$115 num_extant_files=  6 prev=  6 extantLogFsize=133962         log_file_table_size=      5  llft._get_biased_filesystem_freespace()=1728512
+ZLOGSROT$115 num_extant_files=  6 prev=  6 extantLogFsize=138018         log_file_table_size=      5  llft._get_biased_filesystem_freespace()=1724416
+ZLOGSROT$115 num_extant_files=  6 prev=  6 extantLogFsize=142152         log_file_table_size=      5  llft._get_biased_filesystem_freespace()=1720320
+ZLOGSROT$115 num_extant_files=  6 prev=  6 extantLogFsize=146208         log_file_table_size=      5  llft._get_biased_filesystem_freespace()=1716224
+ZLOGSROT$115 num_extant_files=  6 prev=  6 extantLogFsize=150264         log_file_table_size=      5  llft._get_biased_filesystem_freespace()=1712128
+LLFT$389  curr log size > MAX curr=25023 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25023              'LOGS_ROTATION_TEST/mws_log.015'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.015', 25126, 1) TableSize now=6
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1), ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1), ('LOGS_ROTATION_TEST/mws_log.012', 25156, 1), ('LOGS_ROTATION_TEST/mws_log.013', 25120, 1), ('LOGS_ROTATION_TEST/mws_log.014', 25162, 1), ('LOGS_ROTATION_TEST/mws_log.015', 25126, 1)]
+ZLOGSROT$129 num_files_created=6
+LLFT$436 ___________________ BEFORE OPENING FILE: 1712128
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.016'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.016'
++++  LOG FILE TABLE  Dump  +++++++++++  from-LLFT$460  ++++++++++++++++++++++++++  LLFT$709
+                           LOGS_ROTATION_TEST
+LLFT$730   mws_log.010       25157 EXTANT
+LLFT$730   mws_log.011       25114 EXTANT
+LLFT$730   mws_log.012       25156 EXTANT
+LLFT$730   mws_log.013       25120 EXTANT
+LLFT$730   mws_log.014       25162 EXTANT
+LLFT$730   mws_log.015       25126 EXTANT
++++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$739
+
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=-4096:  1708032 - 1712128
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1708032 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1708032 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files=  7 prev=  7 extantLogFsize=151564         log_file_table_size=      6  llft._get_biased_filesystem_freespace()=1708032
+ZLOGSROT$115 num_extant_files=  7 prev=  7 extantLogFsize=154996         log_file_table_size=      6  llft._get_biased_filesystem_freespace()=1703936
+ZLOGSROT$115 num_extant_files=  7 prev=  7 extantLogFsize=159052         log_file_table_size=      6  llft._get_biased_filesystem_freespace()=1699840
+ZLOGSROT$115 num_extant_files=  7 prev=  7 extantLogFsize=163186         log_file_table_size=      6  llft._get_biased_filesystem_freespace()=1695744
+ZLOGSROT$115 num_extant_files=  7 prev=  7 extantLogFsize=167242         log_file_table_size=      6  llft._get_biased_filesystem_freespace()=1691648
+ZLOGSROT$115 num_extant_files=  7 prev=  7 extantLogFsize=171298         log_file_table_size=      6  llft._get_biased_filesystem_freespace()=1687552
+ZLOGSROT$115 num_extant_files=  7 prev=  7 extantLogFsize=175432         log_file_table_size=      6  llft._get_biased_filesystem_freespace()=1683456
+LLFT$389  curr log size > MAX curr=25065 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25065              'LOGS_ROTATION_TEST/mws_log.016'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.016', 25168, 1) TableSize now=7
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1), ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1), ('LOGS_ROTATION_TEST/mws_log.012', 25156, 1), ('LOGS_ROTATION_TEST/mws_log.013', 25120, 1), ('LOGS_ROTATION_TEST/mws_log.014', 25162, 1), ('LOGS_ROTATION_TEST/mws_log.015', 25126, 1), ('LOGS_ROTATION_TEST/mws_log.016', 25168, 1)]
+ZLOGSROT$129 num_files_created=7
+LLFT$436 ___________________ BEFORE OPENING FILE: 1683456
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.017'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.017'
++++  LOG FILE TABLE  Dump  +++++++++++  from-LLFT$460  ++++++++++++++++++++++++++  LLFT$709
+                           LOGS_ROTATION_TEST
+LLFT$730   mws_log.010       25157 EXTANT
+LLFT$730   mws_log.011       25114 EXTANT
+LLFT$730   mws_log.012       25156 EXTANT
+LLFT$730   mws_log.013       25120 EXTANT
+LLFT$730   mws_log.014       25162 EXTANT
+LLFT$730   mws_log.015       25126 EXTANT
+LLFT$730   mws_log.016       25168 EXTANT
++++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$739
+
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=-4096:  1679360 - 1683456
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1679360 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1679360 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files=  8 prev=  8 extantLogFsize=176774         log_file_table_size=      7  llft._get_biased_filesystem_freespace()=1679360
+ZLOGSROT$115 num_extant_files=  8 prev=  8 extantLogFsize=180128         log_file_table_size=      7  llft._get_biased_filesystem_freespace()=1675264
+ZLOGSROT$115 num_extant_files=  8 prev=  8 extantLogFsize=184262         log_file_table_size=      7  llft._get_biased_filesystem_freespace()=1671168
+ZLOGSROT$115 num_extant_files=  8 prev=  8 extantLogFsize=188318         log_file_table_size=      7  llft._get_biased_filesystem_freespace()=1667072
+ZLOGSROT$115 num_extant_files=  8 prev=  8 extantLogFsize=192374         log_file_table_size=      7  llft._get_biased_filesystem_freespace()=1662976
+ZLOGSROT$115 num_extant_files=  8 prev=  8 extantLogFsize=196508         log_file_table_size=      7  llft._get_biased_filesystem_freespace()=1658880
+ZLOGSROT$115 num_extant_files=  8 prev=  8 extantLogFsize=200564         log_file_table_size=      7  llft._get_biased_filesystem_freespace()=1654784
+LLFT$389  curr log size > MAX curr=25029 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25029              'LOGS_ROTATION_TEST/mws_log.017'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.017', 25132, 1) TableSize now=8
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1), ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1), ('LOGS_ROTATION_TEST/mws_log.012', 25156, 1), ('LOGS_ROTATION_TEST/mws_log.013', 25120, 1), ('LOGS_ROTATION_TEST/mws_log.014', 25162, 1), ('LOGS_ROTATION_TEST/mws_log.015', 25126, 1), ('LOGS_ROTATION_TEST/mws_log.016', 25168, 1), ('LOGS_ROTATION_TEST/mws_log.017', 25132, 1)]
+ZLOGSROT$129 num_files_created=8
+LLFT$436 ___________________ BEFORE OPENING FILE: 1654784
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.018'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.018'
++++  LOG FILE TABLE  Dump  +++++++++++  from-LLFT$460  ++++++++++++++++++++++++++  LLFT$709
+                           LOGS_ROTATION_TEST
+LLFT$730   mws_log.010       25157 EXTANT
+LLFT$730   mws_log.011       25114 EXTANT
+LLFT$730   mws_log.012       25156 EXTANT
+LLFT$730   mws_log.013       25120 EXTANT
+LLFT$730   mws_log.014       25162 EXTANT
+LLFT$730   mws_log.015       25126 EXTANT
+LLFT$730   mws_log.016       25168 EXTANT
+LLFT$730   mws_log.017       25132 EXTANT
++++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$739
+
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=-4096:  1650688 - 1654784
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1650688 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1650688 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files=  9 prev=  9 extantLogFsize=201948         log_file_table_size=      8  llft._get_biased_filesystem_freespace()=1650688
+ZLOGSROT$115 num_extant_files=  9 prev=  9 extantLogFsize=205302         log_file_table_size=      8  llft._get_biased_filesystem_freespace()=1646592
+ZLOGSROT$115 num_extant_files=  9 prev=  9 extantLogFsize=209358         log_file_table_size=      8  llft._get_biased_filesystem_freespace()=1642496
+ZLOGSROT$115 num_extant_files=  9 prev=  9 extantLogFsize=213414         log_file_table_size=      8  llft._get_biased_filesystem_freespace()=1638400
+ZLOGSROT$115 num_extant_files=  9 prev=  9 extantLogFsize=217548         log_file_table_size=      8  llft._get_biased_filesystem_freespace()=1634304
+ZLOGSROT$115 num_extant_files=  9 prev=  9 extantLogFsize=221604         log_file_table_size=      8  llft._get_biased_filesystem_freespace()=1630208
+ZLOGSROT$115 num_extant_files=  9 prev=  9 extantLogFsize=225738         log_file_table_size=      8  llft._get_biased_filesystem_freespace()=1626112
+LLFT$389  curr log size > MAX curr=25071 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25071              'LOGS_ROTATION_TEST/mws_log.018'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.018', 25174, 1) TableSize now=9
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1), ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1), ('LOGS_ROTATION_TEST/mws_log.012', 25156, 1), ('LOGS_ROTATION_TEST/mws_log.013', 25120, 1), ('LOGS_ROTATION_TEST/mws_log.014', 25162, 1), ('LOGS_ROTATION_TEST/mws_log.015', 25126, 1), ('LOGS_ROTATION_TEST/mws_log.016', 25168, 1), ('LOGS_ROTATION_TEST/mws_log.017', 25132, 1), ('LOGS_ROTATION_TEST/mws_log.018', 25174, 1)]
+ZLOGSROT$129 num_files_created=9
+LLFT$436 ___________________ BEFORE OPENING FILE: 1626112
+LLFT$498 new log-fpath='LOGS_ROTATION_TEST/mws_log.019'
+LLFT$456  OPENED NEW LOG              'LOGS_ROTATION_TEST/mws_log.019'
++++  LOG FILE TABLE  Dump  +++++++++++  from-LLFT$460  ++++++++++++++++++++++++++  LLFT$709
+                           LOGS_ROTATION_TEST
+LLFT$730   mws_log.010       25157 EXTANT
+LLFT$730   mws_log.011       25114 EXTANT
+LLFT$730   mws_log.012       25156 EXTANT
+LLFT$730   mws_log.013       25120 EXTANT
+LLFT$730   mws_log.014       25162 EXTANT
+LLFT$730   mws_log.015       25126 EXTANT
+LLFT$730   mws_log.016       25168 EXTANT
+LLFT$730   mws_log.017       25132 EXTANT
+LLFT$730   mws_log.018       25174 EXTANT
++++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$739
+
+LLFT$465 ___________________ AFTER OPENING FILE: _DIFF=-4096:  1622016 - 1626112
+LLFT$503 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed
+LLFT$507 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed current_freespace=1622016 >= self._min_filesystem_free_space_limit=36000
+LLFT$510 NO NEED TO REMOVE LOGFILES yet.  current_freespace=1622016 < self._min_filesystem_free_space_limit=36000
+ZLOGSROT$115 num_extant_files= 10 prev= 10 extantLogFsize=227164         log_file_table_size=      9  llft._get_biased_filesystem_freespace()=1622016
+ZLOGSROT$115 num_extant_files= 10 prev= 10 extantLogFsize=230440         log_file_table_size=      9  llft._get_biased_filesystem_freespace()=1617920
+ZLOGSROT$115 num_extant_files= 10 prev= 10 extantLogFsize=234574         log_file_table_size=      9  llft._get_biased_filesystem_freespace()=1613824
+ZLOGSROT$115 num_extant_files= 10 prev= 10 extantLogFsize=238630         log_file_table_size=      9  llft._get_biased_filesystem_freespace()=1609728
+ZLOGSROT$115 num_extant_files= 10 prev= 10 extantLogFsize=242686         log_file_table_size=      9  llft._get_biased_filesystem_freespace()=1605632
+ZLOGSROT$115 num_extant_files= 10 prev= 10 extantLogFsize=246820         log_file_table_size=      9  llft._get_biased_filesystem_freespace()=1601536
+ZLOGSROT$115 num_extant_files= 10 prev= 10 extantLogFsize=250876         log_file_table_size=      9  llft._get_biased_filesystem_freespace()=1597440
+LLFT$389  curr log size > MAX curr=25035 max=25000
+LLFT$671 CLOSING CURR-LOG who='log_one_line': size=25035              'LOGS_ROTATION_TEST/mws_log.019'
+LLFT$352 _append_to_log_file_table  Append: ('LOGS_ROTATION_TEST/mws_log.019', 25138, 1) TableSize now=10
+LLFT$686 Closed current log. LOG TABLE: [('LOGS_ROTATION_TEST/mws_log.010', 25157, 1), ('LOGS_ROTATION_TEST/mws_log.011', 25114, 1), ('LOGS_ROTATION_TEST/mws_log.012', 25156, 1), ('LOGS_ROTATION_TEST/mws_log.013', 25120, 1), ('LOGS_ROTATION_TEST/mws_log.014', 25162, 1), ('LOGS_ROTATION_TEST/mws_log.015', 25126, 1), ('LOGS_ROTATION_TEST/mws_log.016', 25168, 1), ('LOGS_ROTATION_TEST/mws_log.017', 25132, 1), ('LOGS_ROTATION_TEST/mws_log.018', 25174, 1), ('LOGS_ROTATION_TEST/mws_log.019', 25138, 1)]
+ZLOGSROT$129 num_files_created=10
+>>> 
