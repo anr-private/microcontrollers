@@ -166,6 +166,140 @@ def list_dir_micropython(dir_path: str) -> list[ tuple[str, str, int]]:
     return results
 
 
+def is_extant_path(path: str) -> bool:
+    # True if the file or directory exists. 
+    try:
+        os.stat(path)
+        return True
+    except OSError:
+        return False
+does_path_exist = is_extant_path #@@@@@@@@@ TODO remove
+
+
+def is_extant_directory(dir_path: str) -> bool:
+    # Check dir_path to see if it contains a path of a directory
+    # and if that directory currently exists.
+    # Return True if so else False if non-existant, bad path, etc.
+    try:
+        mode = os.stat(dir_path)[0]
+    except OSError:
+        return False
+    # OCTAL VERSION: return (mode & 0o170000) == 0o040000
+    return (mode & 0xF000) == 0x4000
+
+
+
+
+
+
+def find_extant_parent_dir(path: str) -> str:
+    # Given a path of a directory, find the first dir at that
+    # directory or its parents that actually exists.
+    # Ex:  /tmp/subdir/nosuch/  -> /tmp/subdir  # nosuch/ does not exist
+    #      /tmp/subdir/nosuch   -> /tmp     # if subdir does not existt
+    #      /some/dir/xyz/       -> "/"      # if /some does not exist
+    # If path is "" or "/", return False-y str (ie "")
+    
+    # Normalize trailing slashes (keep "/" intact if root)
+    if path != "/":
+        path = path.rstrip("/")
+
+    while path:
+        try:
+            # 0x4000 is the bitmask for a directory (stat.S_IFDIR)
+            if os.stat(path)[0] & 0x4000:
+                return "/" if path == "/" else path + "/"
+        except OSError:
+            # Path does not exist
+            pass
+
+        # should never happen: '/' should always exist
+        if path == "/":
+            break
+
+        # Walk up one directory level
+        idx = path.rfind("/")
+        if idx == -1:
+            # Relative path reached current working directory
+            path = "."
+        elif idx == 0:
+            # Reached root directory
+            path = "/"
+        else:
+            path = path[:idx]
+    # Fail: cannot find an extant parent directory
+    return ""
+
+""" ########@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ REMOVE BELOW
+
+  # Normalize trailing slashes (keep "/" intact if root)
+  if path != "/":
+    path = path.rstrip("/")
+
+  while path:
+    try:
+      # 0x4000 is the bitmask for a directory (stat.S_IFDIR)
+      if os.stat(path)[0] & 0x4000:
+        return "/" if path == "/" else path + "/"
+    except OSError:
+      # Path does not exist
+      pass
+
+    if path == "/":
+      break
+
+    # Walk up one directory level
+    idx = path.rfind("/")
+    if idx == -1:
+      # Relative path reached current working directory
+      path = "."
+    elif idx == 0:
+      # Reached root directory
+      path = "/"
+    else:
+      path = path[:idx]
+  return ""
+
+################ """
+
+
+
+
+
+def makedirs(path, exist_ok=True):
+    # Normalize trailing slashes while preserving root "/"
+    # Strip a trailing slash
+    if path != "/":
+        path = path.rstrip("/")
+    # Ignore attempts to create '/' (or '')
+    if not path or path == "/":
+        return
+
+    parts = path.split("/")
+    # Start from root "/" if absolute, or empty string if relative
+    current = "/" if path.startswith("/") else ""
+
+    for part in parts:
+        if not part or part == ".":
+            continue
+
+        if current == "" or current == "/":
+            current += part
+        else:
+            current += "/" + part
+
+        try:
+            os.mkdir(current)
+        except OSError as e:
+            # Ignore error only if it already exists AND is a directory
+            if e.errno == errno.EEXIST and exist_ok:
+                mode = os.stat(current)[0]
+                if not (mode & 0xF000) == 0x4000:
+                    raise  # Re-raise if a regular file blocks the path
+            else:
+                raise
+
+
 def remove_subdir(path: str) -> None:
     if SHUTIL_IS_AVAILABLE:
         remove_subdir_py3(path)
@@ -179,7 +313,7 @@ def remove_subdir_py3(path: str) -> None:
     except FileNotFoundError as ex:
         pass
     except Exception as ex:
-        print(f"FUTL$182 CANNOT REMOVE SUBDIR '{path}'  ex={ex}  {str(ex)}")
+        print(f"FUTL$247 CANNOT REMOVE SUBDIR '{path}'  ex={ex}  {str(ex)}")
 
 def remove_subdir_micropython(path: str) -> None:
     # Micropython version
@@ -202,20 +336,20 @@ def remove_subdir_micropython(path: str) -> None:
             pass # file not found
         else:
             # Handle cases where the path doesn't exist or permissions fail
-            print("FUTL$205 Failed to remove:", path)
+            print("FUTL$270 Failed to remove:", path)
 
 def remove_file(fpath: str) -> bool:
-    #print(f"FUTL$208 Remove file '{fpath}'")
+    #print(f"FUTL$273 Remove file '{fpath}'")
     try:
         os.remove(fpath)
         return True
     except OSError as ex:
-        m = f"FUTL$213 remove_file '{fpath}' FAILED. OSError={ex} {str(ex)}"
+        m = f"FUTL$278 remove_file '{fpath}' FAILED. OSError={ex} {str(ex)}"
         print(m)
-        m = f"FUTL$215 remove_file '{fpath}' FAILED. errno={ex.errno}"
+        m = f"FUTL$280 remove_file '{fpath}' FAILED. errno={ex.errno}"
         print(m)
     except Exception as ex:
-        m = f"FUTL$218 remove_file '{fpath}' FAILED. EX={ex} {str(ex)}"
+        m = f"FUTL$283 remove_file '{fpath}' FAILED. EX={ex} {str(ex)}"
         print(m)
     return False
 

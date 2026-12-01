@@ -79,7 +79,7 @@ def test_get_filesystem_space() -> None:
     #                   (the number shown by 'df')
 
     if USING_LINUX_HARDWARE:
-        got_total_space, got_free_space = get_filesystem_space()
+        got_total_space, got_free_space = get_filesystem_space("/")
         print(f"ZFSUT$83  {got_total_space=}  {got_free_space=}")
         # Linux: 1,966,736,678,912 bytes total (2Tb)
         #        1,806,526,021,632 bytes free

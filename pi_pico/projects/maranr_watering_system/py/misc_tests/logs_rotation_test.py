@@ -55,7 +55,8 @@ else:
     raise RuntimeError(m)
 
 
-LOGS_DIR_PATH = "Z_LOGS_ROTATION_TEST"
+#LOGS_DIR_PATH = "Z_LOGS_ROTATION_TEST"
+LOGS_DIR_PATH = "/anrhd/Z_LOGS_ROTATION_TEST"
     
 START_TIME_SECS = 0
 
@@ -108,77 +109,77 @@ def perform_test_loop(
         biased_freespace = llft._get_biased_filesystem_freespace()
 
         r = llc.get_logs_totals(include_currently_open_file=True)
-        ###print(f"ZLOGSROT$111 {r=}")
+        ###print(f"ZLOGSROT$112 {r=}")
         num_extant_files, extant_logfile_fsize, log_file_table_size = r
 
         if biased_freespace != prev_biased_freespace:
             llft.flush_current_log()
-            print(f"ZLOGSROT$116 "+
+            print(f"ZLOGSROT$117 "+
                   f"{num_extant_files=:3d} prev={prev_num_extant_files:3d} "+
                   f"extantLogFsize={extant_logfile_fsize:7d} "+
                   ""+  #f"        "+
                   f"{log_file_table_size=:2d}  "+
                   f"biased_freespace={llft._get_biased_filesystem_freespace():6d}"+
                   "")
-            show_elapsed_time("ZLOGSROT$123", indent=" "*15)
+            show_elapsed_time("ZLOGSROT$124", indent=" "*15)
             prev_biased_freespace = biased_freespace
 
-        #print(f"ZLOGSROT$126 {num_extant_files=} prev={prev_num_extant_files} "+\
+        #print(f"ZLOGSROT$127 {num_extant_files=} prev={prev_num_extant_files} "+\
         #      f"extantLogFsize={extant_logfile_fsize}         {log_file_table_size=}")
 
-        #print(f"ZLOGSROT$129 {num_extant_files=} prev={prev_num_extant_files}  "+
+        #print(f"ZLOGSROT$130 {num_extant_files=} prev={prev_num_extant_files}  "+
         #    f"      biased_freesp={llft._get_biased_filesystem_freespace()}")
 
         if prev_num_extant_files < num_extant_files:
             num_files_created += 1
             prev_num_extant_files = num_extant_files
-            print(f"ZLOGSROT$135 {num_files_created=}")
+            print(f"ZLOGSROT$136 {num_files_created=}")
             if num_files_created >= 10:
                 break
 
         line_ctr += 1
-        llc.log_one_line(f"ZLOGSROT$140 Line {line_ctr:7d} ABCDEFHIJKLMNOPQRSTUVWXYZ abcdefhijklmnopqrstuvwxyz")
+        llc.log_one_line(f"ZLOGSROT$141 Line {line_ctr:7d} ABCDEFHIJKLMNOPQRSTUVWXYZ abcdefhijklmnopqrstuvwxyz")
 
         if line_ctr >= 3000000:
-            print(f"ZLOGSROT$143 STOP: reached line counter limit {line_ctr=}")
+            print(f"ZLOGSROT$144 STOP: reached line counter limit {line_ctr=}")
             break
 
 
 def perform_test(opts: _Options) -> None:
-    print(f"ZLOGSROT$148 PERFORM TEST   {opts=}")
+    print(f"ZLOGSROT$149 PERFORM TEST   {opts=}")
 
     global START_TIME_SECS
     START_TIME_SECS = time.time()
 
     remove_subdir(LOGS_DIR_PATH)
 
-    print(f"ZLOGSROT$155 {LOG_PARAMETERS_SELECTOR=}")
-    print(f"ZLOGSROT$156 {LOGS_DIR_PATH=}")
+    print(f"ZLOGSROT$156 {LOG_PARAMETERS_SELECTOR=}")
+    print(f"ZLOGSROT$157 {LOGS_DIR_PATH=}")
 
     llc = LemLogControl.configure_logger(LOGS_DIR_PATH, LOG_PARAMETERS_SELECTOR)
 
-    print(f"ZLOGSROT$160 LemLogControl: {llc}")
+    print(f"ZLOGSROT$161 LemLogControl: {llc}")
 
     llft = llc.ZgetLemLogFileTable()
 
     r = llc.get_logs_totals(include_currently_open_file=True)
-    print(f"ZLOGSROT$165 Initial values: {r=}")
+    print(f"ZLOGSROT$166 Initial values: {r=}")
     num_extant_files, extant_logfile_fsize, log_file_table_size = r
-    print(f"ZLOGSROT$167 Initial values: {num_extant_files=}  {extant_logfile_fsize=}  {log_file_table_size=}")
+    print(f"ZLOGSROT$168 Initial values: {num_extant_files=}  {extant_logfile_fsize=}  {log_file_table_size=}")
 
     try:
         perform_test_loop(llc, llft, num_extant_files)
     except RuntimeError as ex:
-        print(f"ZLOGSROT$172 RUNTIME-ERROR {ex}")
+        print(f"ZLOGSROT$173 RUNTIME-ERROR {ex}")
         print_traceback(ex)
 
-    show_elapsed_time("ZLOGSROT$175")
+    show_elapsed_time("ZLOGSROT$176")
 
 
 def show_elapsed_time(w:str, indent:str="") -> None:
     end_time_secs, elapsed = get_elapsed_time()
     rounded = round(end_time_secs, 1)
-    print(f"{indent}ZLOGSROT$181 {w} ELAPSED TIME: {rounded}  {elapsed}")
+    print(f"{indent}ZLOGSROT$182 {w} ELAPSED TIME: {rounded}  {elapsed}")
 
 def get_elapsed_time() -> tuple[float, str]:
     # Returns raw seconds as float and formatted elapsed time HH:MM:SS
@@ -212,7 +213,7 @@ def parse_options(args):
         arg = args[argidx]; argidx += 1
         if arg in ("--Zoptions", "--zoptions", "--debugOptions"):
             opts.debugOptions = True
-            print(f"ZLOGSROT$215 DEBUG-OPTIONS ENABLED  {args=}")
+            print(f"ZLOGSROT$216 DEBUG-OPTIONS ENABLED  {args=}")
             break
 
     argidx = 0
@@ -220,20 +221,20 @@ def parse_options(args):
 
         arg = args[argidx]; argidx += 1
 
-        print(f"ZLOGSROT$223  {arg=!r}")
+        print(f"ZLOGSROT$224  {arg=!r}")
 
         if arg.startswith("--"):
             opt = arg[2:]
         elif arg.startswith("-"):
             opt = arg[1:]
         else:
-            print(f"ZLOGSROT$230 NOT AN OPT {arg=!r} - add to 'other_items")
+            print(f"ZLOGSROT$231 NOT AN OPT {arg=!r} - add to 'other_items")
             opts.other_items.append(arg)
             continue
 
         optLc = opt.lower()
         del arg
-        print(f"ZLOGSROT$236  {optLc=!r}")
+        print(f"ZLOGSROT$237  {optLc=!r}")
 
         if optLc in ("help","h"):
             print(HELP_INFO)
@@ -261,7 +262,7 @@ def parse_options(args):
             # opts.dataSets.append(ival)
 
         else:
-            s = f"ZLOGSROT$264 *ERROR* Unknown option '{opt}'"
+            s = f"ZLOGSROT$265 *ERROR* Unknown option '{opt}'"
             raise RuntimeError(s)
 
     return opts
@@ -295,14 +296,14 @@ def run_options_tests():
 ###  MAIN  ####################################################
 
 def main(args):
-    print(f"ZLOGSROT$298 MAIN: {args=}")
+    print(f"ZLOGSROT$299 MAIN: {args=}")
     opts = parse_options(args)
 
     global V, VV, DEBUG
     V = opts.verbose or opts.veryverbose
     VV = opts.veryverbose
     DEBUG = opts.debug
-    if V: print(f"ZLOGSROT$305  {V=} VeryV={VV}  {DEBUG=}")
+    if V: print(f"ZLOGSROT$306  {V=} VeryV={VV}  {DEBUG=}")
 
     perform_test(opts)
 

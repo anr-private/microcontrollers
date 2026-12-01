@@ -4,8 +4,10 @@
 # LINEMARKER=FSUT
 
 import os
+import errno
 
 from lib1.utils import format_number_with_commas
+from lib1.file_utils import makedirs
 
 
 def _calculate_filesystem_space(statvfs_values: tuple[int,...]) -> tuple[int, int]:
@@ -38,14 +40,17 @@ def _calculate_filesystem_space(statvfs_values: tuple[int,...]) -> tuple[int, in
 
     return total_space, free_space
 
-
-def get_filesystem_space() -> tuple[int,int]:
-    # Get filesystem statistics for the root directory ("/")
+#########
+#@@@@@@@@@@@@@@@@@@@@@@@@@
+def get_filesystem_space(dir_path: str) -> tuple[int,int]:
+    # Get filesystem statistics for the root directory.
+    # The same info is returned if dir_path=="/home/abc" and "/"
+    # if home/abc is actually located on '/'.
     # This works on both Pico and CPython/linux, mac.
     # (Does not work on Windoze but so what).
     # Returns tuple (number of bytes):
     #   (total space on device, currently-available free space)
-    #print(f"FSUT$48 Using 'real' filespace info")
+    #print(f"FSUT$51 Using 'real' filespace info")
     # os.statvfs(...) returns a tuple:
     #  [0] f_bsize: File system block size Linux: 4096  Pico: 4096 (or 512)
     #  [1] f_frsize: Fragment size  Usu same as f_bsize
@@ -59,15 +64,15 @@ def get_filesystem_space() -> tuple[int,int]:
     #  [9] f_namemax: Maximum filename length
     # See test_file_system_utils.py for more details.
 
-    statvfs_values = os.statvfs("/")
+    statvfs_values = os.statvfs(dir_path)
 
     total_space, free_space = _calculate_filesystem_space(statvfs_values)
 
     return total_space, free_space
 
-def get_actual_current_freespace() -> int:
+def get_actual_current_freespace(dir_path: str) -> int:
     # Returns the true file freespace. 2M on Pico, 1.x Tb on Linux
-    _total_space, current_freespace = get_filesystem_space()
+    _total_space, current_freespace = get_filesystem_space(dir_path)
     return current_freespace
 
 
@@ -84,11 +89,65 @@ def convert_fs_space_to_string(fs_space: int) -> str:
     #return f"{fs_space:,} bytes, {(fs_space/KB):,.2f} KB, {(fs_space/MB):.2f} MB"
     return f"{bytes_stg} bytes, {kb_stg} KB, {mb_stg} MB"
 
-def get_fs_space_string(sep:str="") -> str:
-    total_space, free_space = get_filesystem_space()
+def get_fs_space_string(dir_path: str, sep:str="") -> str:
+    total_space, free_space = get_filesystem_space(dir_path)
     total_space_stg = convert_fs_space_to_string(total_space)
     free_space_stg = convert_fs_space_to_string(free_space)
     return f"TOTAL SPACE {total_space_stg}   {sep}FREE SPACE {free_space_stg}"
+
+
+
+
+# Example usage on Pico 2 (e.g., /flash or /sd)
+# p = "/sd/logs/2026/11"
+# print(find_extant_dir(p))  # '/sd/' (assuming /sd is mounted, /sd/logs is not)
+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+"""
+• No os.path or pathlib: Standard MicroPython builds omit pathlib to save
+ flash space on microcontrollers (like the RP2350 on the Pico 2), so manual 
+string splitting with .rfind("/") is faster and uses less RAM.
+• No stat module constants: The stat module isn't always included in minimal 
+, so using the raw hex bitmask 0x4000 avoids extra imports while still
+ distinguishing directories from files.
+• Relative Paths: If you pass a relative path like "logs/2026", the loop checks
+ "logs/2026", then "logs", and finally falls back to "." (
+the current working directory, usually "/" on boot).
+
+"""
+
+
+"""
+def junk(): # OLD COPY
+  for part in parts:
+    if not part or part == ".":
+      continue
+
+    if current == "" or current == "/":
+      current += part
+    else:
+      current += "/" + part
+
+    try:
+      os.mkdir(current)
+    except OSError as e:
+      # Ignore error only if it already exists AND is a directory
+      if e.errno == errno.EEXIST and exist_ok:
+        if not (os.stat(current) & 0x4000):
+          raise  # Re-raise if a regular file blocks the path
+      else:
+        raise
+"""
+
+# Example usage
+#@@@@@@@@@@@@@@@@@makedirs("/sd/logs/2026/11")
+
+
+
+
+
+
+
 
 
 ###
