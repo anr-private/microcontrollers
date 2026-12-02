@@ -23,25 +23,43 @@ BASE_LOG_FNAME = "mws_log"
 DEFAULT_FNAME_STARTING_EXTENSION_VALUE = 10
 
 ############################ OLD ##############################
-LOG_PARAMETERS_PROFILES = {
-                                    "pico":    (25_000, 1_000_000, 750_000),
-                                    "cpython": (25_000, 1_000_000, 750_000),
-                                    "Z_tests": (25_000, 1_000_000, 750_000),
-                                    "zlogsrot_linux": (25_000, 1_000_000, 750_000),
-                                    "zlogsrot_pico": (25_000, 1_000_000, 750_000),
-}
+###LOG_PARAMETERS_PROFILES = {
+###                                    "pico":    (25_000, 1_000_000, 750_000),
+###                                    "cpython": (25_000, 1_000_000, 750_000),
+###                                    "Z_tests": (25_000, 1_000_000, 750_000),
+###                                    "zlogsrot_linux": (25_000, 1_000_000, 750_000),
+###                                    "zlogsrot_pico": (25_000, 1_000_000, 750_000),
+###}
 
-############################ OLD ##############################
-# # nominal max size of a log file  in bytes
-# # it may be slightly larger due to 'hint keep-lines'
-# MAX_ LOG_ FILE_ SIZE = 25_000
-# 
-# # Max amount of filespace that log files are allowed to occupy.
-# # Whenever a new log is created, the total logfile space is checked.
-# # If it exceeds this max, the oldest log files are removed until
-# # the total space is less than the low water mark.
-# self._log_usage_high_watermark = 1_000_000
-# self._log_usage_low_watermark =    750_000
+############################ OLD end of OLD  ##############################
+
+# Parameters for controlling how filespace is used by logging.
+# 1. maximum log filesize (bytes)                         
+# 2. minimum freespace level  - The amount of freespace that must be 
+#      available at all times. Freespace is not allowed to drop below
+#      this level (except by a little bit...)
+#      If the (biased) freespace drops below this, it triggers removal
+#      of old logfiles until the 'freespace recovery level' is reached.
+# 3. 'freespace recovery level' - The minium freespace that must be reached
+#      as a result of removing old logfiles.
+#      Once triggered by freespace below the 'minimum freespace level',
+#      we keep removing files until this level is reached.
+#      Must be higher than the minimum freespace level to be effective.
+# 4. Freespace bias value: installed into self._free_space_reduction_bias.
+#      See notes above. A negative value uses the existing actual freespace
+#      as a starting point. 
+#      @@@@ POSITIVE VALUE NOT USED @@@@@@@@@@@@@@@@@@@@@
+NEW_LOG_PARAMETERS_PROFILES = {
+    "pico":    (25_000, 2*25_000, 4*25_000),
+    "cpython": (25_000, 1_000_000, 750_000),
+    "Z_tests": (25_000, 36_000, 50_000, -50_000),
+
+    # for logs_rotation_test.py
+    "zlogsrot_linux": (25_000, 36_000, 26_000, -80_000),
+    "zlogsrot_pico": (25_000, 36_000, 10_000, 0),
+
+    "__Z_tests": (25_000, 100_000, 75_000, 1_706_316_693_504+29052928-1_190_552),
+}
 
 # FREESPACE COMPUTATION
 #
@@ -72,26 +90,6 @@ LOG_PARAMETERS_PROFILES = {
 # (thereby reducing the freespace bias, because the table's
 # value is negative.
 
-# Parameters for controlling how filespace is used by logging.
-# 1. maximum log filesize (bytes)                         
-# 2. minimum freespace that must be available at all times
-#      The "high-water mark"
-# 3. Minimum freespace that must be available when removing old logfiles;
-#      we keep removing files until this level is reached.
-#      The "low-water mark"
-# 4. Freespace bias value: installed into self._free_space_reduction_bias.
-#      See notes above. A negative value is used for Linux testing.
-NEW_LOG_PARAMETERS_PROFILES = {
-    "pico":    (25_000, 2*25_000, 4*25_000),
-    "cpython": (25_000, 1_000_000, 750_000),
-    "Z_tests": (25_000, 36_000, 10_000, -50_000),
-
-    # for logs_rotation_test.py
-    "zlogsrot_linux": (25_000, 36_000, 26_000, -80_000),
-    "zlogsrot_pico": (25_000, 36_000, 10_000, 0),
-
-    "__Z_tests": (25_000, 100_000, 75_000, 1_706_316_693_504+29052928-1_190_552),
-}
 
 # One of the values in the info tuple; tuples found in _log_file_table
 LOGFILE_IS_EXTANT = 1
@@ -118,19 +116,19 @@ class LemLogFileTable:
         # removed until the total space is not greater than the low water mark.
         #  _log_usage_high_watermark
         #  _log_usage_low_watermark
-        limit_vals__OLD = LOG_PARAMETERS_PROFILES.get(log_parameters_selector, None)
-        if limit_vals__OLD is None:
-            m = f"LLFT$123 UNKNOWN/BAD log parameters selector: {log_parameters_selector!r}"
-            print(m)
-            raise RuntimeError(m)
-        self._max_log_file_size____OLD: int = limit_vals__OLD[0]
-        self._log_usage_high_watermark: int = limit_vals__OLD[1]
-        self._log_usage_low_watermark: int  = limit_vals__OLD[2]
-        # Some consistency checks
-        if self._log_usage_high_watermark < self._log_usage_low_watermark:
-            m = f"LLFT$131 Inconsistent watermark values (high < low): {self._log_usage_high_watermark} < {self._log_usage_low_watermark}"
-            print(m)
-            raise RuntimeError(m)
+        ###limit_vals__OLD = LOG_PARAMETERS_PROFILES.get(log_parameters_selector, None)
+        ###if limit_vals__OLD is None:
+        ###    m = f"LLFT$121 UNKNOWN/BAD log parameters selector: {log_parameters_selector!r}"
+        ###    print(m)
+        ###    raise RuntimeError(m)
+        ###self._max_log_file_size____OLD: int = limit_vals__OLD[0]
+        ###self._log_usage_high_watermark: int = limit_vals__OLD[1]
+        ###self._log_usage_low_watermark: int  = limit_vals__OLD[2]
+        #### Some consistency checks
+        ###if self._log_usage_high_watermark < self._log_usage_low_watermark:
+        ###    m = f"LLFT$129 Inconsistent watermark values (high < low): {self._log_usage_high_watermark} < {self._log_usage_low_watermark}"
+        ###    print(m)
+        ###    raise RuntimeError(m)
         ############################ OLD above ##############################
 
         global Z_ORIG_RAW_FREESPACE
@@ -150,7 +148,7 @@ class LemLogFileTable:
         # Get the parameters that control logging
         limit_vals = NEW_LOG_PARAMETERS_PROFILES.get(log_parameters_selector, None)
         if limit_vals is None:
-            m = f"LLFT$153 UNKNOWN/BAD log parameters selector: {log_parameters_selector!r}"
+            m = f"LLFT$151 UNKNOWN/BAD log parameters selector: {log_parameters_selector!r}"
             print(m)
             raise RuntimeError(m)
         # Determine the parameters for deciding when available filespace
@@ -171,7 +169,7 @@ class LemLogFileTable:
         # _filesys_freespace_lowest_limit.
         self._min_free_space_after_removals = limit_vals[2]
         if self._min_free_space_after_removals <= self._filesys_freespace_lowest_limit:
-            m = (f"LLFT$174 Min-freespace-after-removals <= min_freespace_lowest_limit"+
+            m = (f"LLFT$172 Min-freespace-after-removals <= min_freespace_lowest_limit"+
                 "")
         # Bias that reduces the actual freespace to a 
         # smaller value. This allows for extra freespace
@@ -179,21 +177,29 @@ class LemLogFileTable:
         # if there is some other activity that is 
         # using filespace and sometimes using up filespace.
         # But used mainly for testing on Linux. See notes above.
-        reduction_bias = limit_vals[3]
-        if reduction_bias >= 0:
+        self._reduction_bias_parameter_value = limit_vals[3]
+        if self._reduction_bias_parameter_value >= 0:
             self._free_space_reduction_bias = limit_vals[3]
         else:
             # Negative value means get the current freespace
             # and reduce it by this amount.
-            if logs_dir is not None:
-                current_freespace = get_actual_current_freespace(logs_dir)
-            else:
-                # unit test only
-                current_freespace = 0
 
-            self._free_space_reduction_bias = current_freespace + reduction_bias
+
+
+            # if logs_dir is not None:
+                # current_freespace = get_actual_current_freespace(logs_dir)
+            # else:
+                # # unit test only
+                # current_freespace = 0
+                # 
+            # self._free_space_reduction_bias = current_freespace + reduction_bias
+            self._free_space_reduction_bias = \
+                _calc_free_space_reduction_bias(
+                                        logs_dir, 
+                                        self._reduction_bias_parameter_value)
+
             _ = self._get_biased_filesystem_freespace()
-            m = f"LLFT$196 {self._free_space_reduction_bias=}  {reduction_bias=} "+\
+            m = f"LLFT$202 {self._free_space_reduction_bias=}  {self._reduction_bias_parameter_value=} "+\
             f" get_bias_freespace={_}"
             print(m)
 
@@ -371,7 +377,7 @@ class LemLogFileTable:
         # So the item is always marked LOGFILE_IS_EXTANT
         log_file_info = (fname, fsize, LOGFILE_IS_EXTANT)
         self._log_file_table.append(log_file_info)
-        print(f"LLFT$374 _append_to_log_file_table  Append: {log_file_info} TableSize now={len(self._log_file_table)}")
+        print(f"LLFT$380 _append_to_log_file_table  Append: {log_file_info} TableSize now={len(self._log_file_table)}")
         
     def _mark_file_was_removed(self, fitem_index: int) -> bool:
         # mark the specified item as 'LOGFILE_WAS_REMOVED'
@@ -379,12 +385,12 @@ class LemLogFileTable:
         # Returns True if ok, else False
         fitem = self.get_log_table_item(fitem_index)
         if fitem is None:
-            m = f"LLFT$382 *ERROR* No such {fitem_index=} in _log_file_table. Table size is {len(self._log_file_table)}"
+            m = f"LLFT$388 *ERROR* No such {fitem_index=} in _log_file_table. Table size is {len(self._log_file_table)}"
             print(m)
             self._log_a_line(m)
             return False
         if not fitem[2]:
-            m = f"LLFT$387 *ERROR* Already marked 'removed': {fitem_index=} {fitem=}."
+            m = f"LLFT$393 *ERROR* Already marked 'removed': {fitem_index=} {fitem=}."
             print(m)
             self._log_a_line(m)
             return False
@@ -397,7 +403,7 @@ class LemLogFileTable:
     def flush_current_log(self) -> None:
         if self._logf:
             self._logf.flush()
-            print(f"LLFT$400 CURRENT LOG HAS BEEN FLUSHED")
+            print(f"LLFT$406 CURRENT LOG HAS BEEN FLUSHED")
 
 
     def log_one_line(self, line:str) -> None:
@@ -405,7 +411,7 @@ class LemLogFileTable:
             self._start_a_new_logfile()
         self._log_a_line(line)
         if self._current_log_fsize > self._max_log_file_size:
-            print(f"LLFT$408  curr log size > MAX curr={self._current_log_fsize} max={self._max_log_file_size}")
+            print(f"LLFT$414  curr log size > MAX curr={self._current_log_fsize} max={self._max_log_file_size}")
             self._close_current_log_file("log_one_line")
 
 
@@ -414,7 +420,7 @@ class LemLogFileTable:
         if line is None: line = ""
 
         if self._logf is None:
-            m = f"LLFT$417 !!! _log_a_line NO LOGFILE OPEN!!!!  {line=}"
+            m = f"LLFT$423 !!! _log_a_line NO LOGFILE OPEN!!!!  {line=}"
             print(m)
             return
 
@@ -426,16 +432,16 @@ class LemLogFileTable:
     
         except OSError as ex:
             # see examples/file_and_dirs_io/errno_show_all.py to see all errno values
-            print(f"LLFT$429  Error writing '{self._current_log_fpath}' EX={repr(ex)}  EX='{str(ex)}' ")
+            print(f"LLFT$435  Error writing '{self._current_log_fpath}' EX={repr(ex)}  EX='{str(ex)}' ")
             # 28 is 'out of space'
-            print(f"LLFT$431 {ex.errno=}")
-            print(f"LLFT$432 {line=}")
+            print(f"LLFT$437 {ex.errno=}")
+            print(f"LLFT$438 {line=}")
             
         except Exception as ex:
-            print(f"LLFT$435: Error writing to file '{self._current_log_fpath}': ex={ex}")
-            print(f"LLFT$436: Error writing to file '{self._current_log_fpath}': repr(ex)={repr(ex)}")
-            print(f"LLFT$437: Error writing to file '{self._current_log_fpath}': str(ex)={str(ex)}")
-            print(f"LLFT$438 {line=}")
+            print(f"LLFT$441: Error writing to file '{self._current_log_fpath}': ex={ex}")
+            print(f"LLFT$442: Error writing to file '{self._current_log_fpath}': repr(ex)={repr(ex)}")
+            print(f"LLFT$443: Error writing to file '{self._current_log_fpath}': str(ex)={str(ex)}")
+            print(f"LLFT$444 {line=}")
 
 
     def _start_a_new_logfile(self) -> None:
@@ -455,11 +461,11 @@ class LemLogFileTable:
             _BEFORE = get_actual_current_freespace(self._logs_directory)
         else:
             _BEFORE = 0
-        print(f"LLFT$458 ___________________ BEFORE OPENING FILE: {_BEFORE}")
+        print(f"LLFT$464 ___________________ BEFORE OPENING FILE: {_BEFORE}")
 
         # This should never happen!
         if self._logf is not None:
-            m = f"LLFT$462 _start_a_new_logfile OLD LOG FILE IS NOT CLOSED!"
+            m = f"LLFT$468 _start_a_new_logfile OLD LOG FILE IS NOT CLOSED!"
             print(m)
             raise RuntimeError(m)
 
@@ -470,23 +476,23 @@ class LemLogFileTable:
         try:
             logf = open(new_log_fpath, "w")
         except Exception as ex:
-            print(f"LLFT$473 CANNOT OPEN LOGFILE '{new_log_fpath}'  ex={ex}  {str(ex)}")
+            print(f"LLFT$479 CANNOT OPEN LOGFILE '{new_log_fpath}'  ex={ex}  {str(ex)}")
             return
         self._logf = logf
         self._current_log_fpath = new_log_fpath
         self._current_log_fsize = 0
-        m = f"LLFT$478  OPENED NEW LOG {_rightjust(self._current_log_fpath)}"
+        m = f"LLFT$484  OPENED NEW LOG {_rightjust(self._current_log_fpath)}"
         print(m)
         self._log_a_line(m)
 
-        self.dump_file_table("from-LLFT$482")
+        self.dump_file_table("from-LLFT$488")
         
         if self._logs_directory is not None:
             _AFTER = get_actual_current_freespace(self._logs_directory)
         else:
             _AFTER = 0
         _DIFF = _AFTER - _BEFORE
-        print(f"LLFT$489 ___________________ AFTER OPENING FILE: {_DIFF=}:  {_AFTER} - {_BEFORE}")
+        print(f"LLFT$495 ___________________ AFTER OPENING FILE: {_DIFF=}:  {_AFTER} - {_BEFORE}")
 
 
         self._remove_logs_if_fspace_needed()
@@ -497,7 +503,7 @@ class LemLogFileTable:
         dir_is_ok = ( isinstance(self._logs_directory, str) and 
                       len(self._logs_directory) > 0)
         if not dir_is_ok:
-            m = f"LLFT$500 CANNOT MAKE NEW LOG FPATH: _logs_directory is BAD {self._logs_directory}"
+            m = f"LLFT$506 CANNOT MAKE NEW LOG FPATH: _logs_directory is BAD {self._logs_directory}"
             print(m)
             raise RuntimeError(m)
 
@@ -519,21 +525,21 @@ class LemLogFileTable:
 
         fpath = f"{self._logs_directory}/{BASE_LOG_FNAME}.{new_extension_value:04d}"
         #@@@@@@@@@ TODO what if > 999?
-        print(f"LLFT$522 new log-fpath='{fpath}'")
+        print(f"LLFT$528 new log-fpath='{fpath}'")
         return fpath
 
 
     def _remove_logs_if_fspace_needed(self) -> None:
-        print(f"LLFT$527 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed")
+        print(f"LLFT$533 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed")
 
         # See if filespace is running low. If so, remove some old logs.
         current_freespace = self._get_biased_filesystem_freespace()
-        print(f"LLFT$531 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed "+
+        print(f"LLFT$537 @@@@@@@@@@@@@@@@@@@@ _remove_logs_if_fspace_needed "+
               f"{current_freespace=} >= {self._filesys_freespace_lowest_limit=}")
         if current_freespace >= self._filesys_freespace_lowest_limit:
-            m = f"LLFT$534 NO NEED TO REMOVE LOGFILES yet.  {current_freespace=} < {self._filesys_freespace_lowest_limit=}"
+            m = f"LLFT$540 NO NEED TO REMOVE LOGFILES yet.  {current_freespace=} < {self._filesys_freespace_lowest_limit=}"
             print(m)
-            mm = f"LLFT$536 NO NEED TO REMOVE LOGFILES yet."
+            mm = f"LLFT$542 NO NEED TO REMOVE LOGFILES yet."
             self._log_a_line(mm)
             return
         # Too little freespace remaining
@@ -541,7 +547,7 @@ class LemLogFileTable:
             
 
     def _reduce_file_usage_to_below_low_watermark(self) -> None:
-        m = f"LLFT$544 _reduce_file_usage_to_below_low_watermark extant-fsize={self.get_fsize_of_extant_logfiles()}"
+        m = f"LLFT$550 _reduce_file_usage_to_below_low_watermark extant-fsize={self.get_fsize_of_extant_logfiles()}"
         print(m)
         self._log_a_line(m)
 
@@ -551,23 +557,23 @@ class LemLogFileTable:
             # desired level.
             current_freespace = self._get_biased_filesystem_freespace()
             if current_freespace >= self._min_free_space_after_removals:
-                print(f"LLFT$554 *********************________ REMOVED ENOUGH _____{current_freespace=} >= {self._min_free_space_after_removals=} ___________________")
+                print(f"LLFT$560 *********************________ REMOVED ENOUGH _____{current_freespace=} >= {self._min_free_space_after_removals=} ___________________")
                 break
             #@@@@@@@@@@@@@@@ REMOVE BELOW
             # extant_fsize = self.get_fsize_of_extant_logfiles()
             # if extant_fsize < self._log_usage_low_watermark:
-                # #print("LLFT$559 *********************_____________________________________________________________________")
+                # #print("LLFT$565 *********************_____________________________________________________________________")
                 # break
-            print(f"LLFT$561  _______ {current_freespace=} _______===========================================")
+            print(f"LLFT$567  _______ {current_freespace=} _______===========================================")
             ok = self._remove_the_oldest_extant_logfile()
-            self.Z_PAUSE(f"LLFT$563 {ok=}   {self._get_biased_filesystem_freespace()=}  {self._min_free_space_after_removals=}")
+            self.Z_PAUSE(f"LLFT$569 {ok=}   {self._get_biased_filesystem_freespace()=}  {self._min_free_space_after_removals=}")
             if not ok:
-                m = (f"LLFT$565 FAILED to remove oldest extant logfile. "+
+                m = (f"LLFT$571 FAILED to remove oldest extant logfile. "+
                      f"Failed to achieve freespace level high enough to meet min-freespace-after-removal")
                 print(m)
                 self._log_a_line(m)
 
-                m = (f"LLFT$570 FAILED TO ACHIEVE current-freespace >= min-after-removal: "+
+                m = (f"LLFT$576 FAILED TO ACHIEVE current-freespace >= min-after-removal: "+
                     f"{current_freespace=} >= {self._min_free_space_after_removals=}")
                 print(m)
                 self._log_a_line(m)
@@ -575,8 +581,8 @@ class LemLogFileTable:
 
             num_removed += 1
 
-        ###m = f"LLFT$578 Removed old logs. Extant-filespace now below low mark. {extant_fsize=}  {self._log_usage_low_watermark=} num_files_removed{num_removed=}"
-        m = (f"LLFT$579 Removed {num_removed=}. Freespace is above 'min-after-removals'.  "+
+        ###m = f"LLFT$584 Removed old logs. Extant-filespace now below low mark. {extant_fsize=}  {self._log_usage_low_watermark=} num_files_removed{num_removed=}"
+        m = (f"LLFT$585 Removed {num_removed=}. Freespace is above 'min-after-removals'.  "+
              f"{current_freespace=} >= {self._min_free_space_after_removals=} ")
         print(m)
         self._log_a_line(m)
@@ -592,7 +598,7 @@ class LemLogFileTable:
         # See if filespace is running low. If so, remove some old logs.
         total_fsize = self.get_fsize_of_extant_logfiles()
         if total_fsize < self._log_usage_high_watermark:
-            m = f"LLFT$595 NO NEED TO REMOVE LOGFILES yet.  total_log_size={total_fsize}  {self._log_usage_high_watermark=}"
+            m = f"LLFT$601 NO NEED TO REMOVE LOGFILES yet.  total_log_size={total_fsize}  {self._log_usage_high_watermark=}"
             print(m)
             self._log_a_line(m)
             return
@@ -600,29 +606,29 @@ class LemLogFileTable:
 
 
     def OLD__reduce_file_usage_to_below_low_watermark(self) -> None:
-        m = f"LLFT$603 _reduce_file_usage_to_below_low_watermark extant-fsize={self.get_fsize_of_extant_logfiles()}"
+        m = f"LLFT$609 _reduce_file_usage_to_below_low_watermark extant-fsize={self.get_fsize_of_extant_logfiles()}"
         print(m)
         self._log_a_line(m)
         num_files_removed = 0
         while 1:
             extant_fsize = self.get_fsize_of_extant_logfiles()
             if extant_fsize < self._log_usage_low_watermark:
-                #print("LLFT$610 *********************_____________________________________________________________________")
+                #print("LLFT$616 *********************_____________________________________________________________________")
                 break
             ok = self._remove_the_oldest_extant_logfile()
             if not ok:
-                m = f"LLFT$614 FAILED to remove oldest extant logfile. {extant_fsize=}  {self._log_usage_low_watermark=} num_files_removed{num_files_removed=}"
+                m = f"LLFT$620 FAILED to remove oldest extant logfile. {extant_fsize=}  {self._log_usage_low_watermark=} num_files_removed{num_files_removed=}"
                 print(m)
                 self._log_a_line(m)
                 break
             num_files_removed += 1
-        m = f"LLFT$619 Removed old logs. Extant-filespace now below low mark. {extant_fsize=}  {self._log_usage_low_watermark=} num_files_removed{num_files_removed=}"
+        m = f"LLFT$625 Removed old logs. Extant-filespace now below low mark. {extant_fsize=}  {self._log_usage_low_watermark=} num_files_removed{num_files_removed=}"
         print(m)
         self._log_a_line(m)
 
 
     def _remove_the_oldest_extant_logfile(self) -> bool:
-        m = f"LLFT$625 _remove_the_oldest_extant_logfile extant-fsize={self.get_fsize_of_extant_logfiles()}"
+        m = f"LLFT$631 _remove_the_oldest_extant_logfile extant-fsize={self.get_fsize_of_extant_logfiles()}"
         print(m)
         self._log_a_line(m)
 
@@ -632,13 +638,13 @@ class LemLogFileTable:
         # If failed, probably shouldn't try again.
         oldest_extant_idx = self._find_the_oldest_extant_logfile()
         if oldest_extant_idx is None:
-            m = f"LLFT$635 Cannot find the oldest-extant-logfile. table-size={len(self._log_file_table)}"
+            m = f"LLFT$641 Cannot find the oldest-extant-logfile. table-size={len(self._log_file_table)}"
             print(m)
             self._log_a_line(m)
             return False
         fitem = self.get_log_table_item(oldest_extant_idx)
         if  fitem is None:
-            m = f"LLFT$641 _remove_the_oldest_extant_logfile Bad {oldest_extant_idx} table-size={len(self._log_file_table)}"
+            m = f"LLFT$647 _remove_the_oldest_extant_logfile Bad {oldest_extant_idx} table-size={len(self._log_file_table)}"
             print(m)
             self._log_a_line(m)
             return False
@@ -647,14 +653,14 @@ class LemLogFileTable:
         ok = remove_file(fpath)
 
         if not ok:
-            m = f"LLFT$650 _remove_the_oldest_extant_logfile FAILED to remove logfile '{fpath}'"
+            m = f"LLFT$656 _remove_the_oldest_extant_logfile FAILED to remove logfile '{fpath}'"
             print(m)
             self._log_a_line(m)
             return False
 
         self._mark_file_was_removed(oldest_extant_idx)
  
-        m = f"LLFT$657 _remove_the_oldest_extant_logfile REMOVED OLD LOGFILE '{fpath}'"
+        m = f"LLFT$663 _remove_the_oldest_extant_logfile REMOVED OLD LOGFILE '{fpath}'"
         print(m)
         self._log_a_line(m)
 
@@ -667,10 +673,10 @@ class LemLogFileTable:
 
         oldest_extant_idx = None
         for j, fitem in enumerate(self._log_file_table):
-            print(f"LLFT$670 LOOP: {j=}  {fitem=}")
+            print(f"LLFT$676 LOOP: {j=}  {fitem=}")
             if fitem[2]:
                 oldest_extant_idx = j
-                print(f"LLFT$673 Found oldest extant logfile item: {oldest_extant_idx=} {fitem=}")
+                print(f"LLFT$679 Found oldest extant logfile item: {oldest_extant_idx=} {fitem=}")
                 break
         return oldest_extant_idx
 
@@ -679,11 +685,11 @@ class LemLogFileTable:
         # close the logger
         # NOTE this tries to write to logfile, so gets an error if
         # no logfile has every been opened. That's ok.
-        m = f"LLFT$682 CLOSE LOGGING ^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        m = f"LLFT$688 CLOSE LOGGING ^^^^^^^^^^^^^^^^^^^^^^^^^^"
         print(m)
         self._log_a_line(m)
         # Save the file status info
-        self.dump_file_table("from-LLFT$686")
+        self.dump_file_table("from-LLFT$692")
         # Then close the log
         self._close_current_log_file("close_logging")
         # clear everything so that we cannot be used for additional logging
@@ -697,7 +703,7 @@ class LemLogFileTable:
         dir_is_ok = ( isinstance(self._logs_directory, str) and 
                       len(self._logs_directory) > 0)
         if not dir_is_ok:
-            m = f"LLFT$700 {MESG_CANNOT_CREATE_LOGS_SUBDIRECTORY}: _logs_directory is BAD {self._logs_directory}"
+            m = f"LLFT$706 {MESG_CANNOT_CREATE_LOGS_SUBDIRECTORY}: _logs_directory is BAD {self._logs_directory}"
             print(m)
             raise RuntimeError(m)
         assert self._logs_directory is not None  # for mypy type checking
@@ -707,21 +713,21 @@ class LemLogFileTable:
         except OSError as ex:
             if ex.errno == 17: # already exists
                 pass
-                #print(f"LLFT$710  Subdir '{self._logs_directory}' already exists")
+                #print(f"LLFT$716  Subdir '{self._logs_directory}' already exists")
             else:
-                print(f"LLFT$712 *ERROR* {self._logs_directory} errno={ex.errno} dir  cannot be created")
+                print(f"LLFT$718 *ERROR* {self._logs_directory} errno={ex.errno} dir  cannot be created")
 
 
     def _close_current_log_file(self, who:str) -> None:
         if self._logf is not None:
-            m = f"LLFT$717 CLOSING CURR-LOG {who=!r}: size={self._current_log_fsize} {self._current_log_fpath_rjust}"
+            m = f"LLFT$723 CLOSING CURR-LOG {who=!r}: size={self._current_log_fsize} {self._current_log_fpath_rjust}"
             print(m)
             self._log_a_line(m)
 
             try:
                 self._logf.close()
             except Exception as ex:
-                m = f"LLFT$724 ERROR CLOSING log file '{self._current_log_fpath}'  ex={ex} {str(ex)}"
+                m = f"LLFT$730 ERROR CLOSING log file '{self._current_log_fpath}'  ex={ex} {str(ex)}"
                 print(m)
 
             # Keep track of every log file as it is closed.
@@ -729,7 +735,7 @@ class LemLogFileTable:
             # Underestimates: (b/c filetable gets dumped to log): fsize = self._current_log_fsize
             fsize = _get_true_file_size(self._current_log_fpath)
             self._append_to_log_file_table(fname, fsize)
-            print(f"LLFT$732 Closed current log. LOG TABLE: {self._log_file_table}")
+            print(f"LLFT$738 Closed current log. LOG TABLE: {self._log_file_table}")
         # We have no open logfile.
         self._logf = None
         self._current_log_fpath = EMPTY_LOG_FPATH_MARKER_STG
@@ -742,19 +748,19 @@ class LemLogFileTable:
         else:
             actual_freespace = 0 # unit test only
         biased_freespace = actual_freespace - self._free_space_reduction_bias
-        #print(f"LLFT$745 =============================================== "+\
+        #print(f"LLFT$751 =============================================== "+\
         #        f">> {biased_freespace} <<<--BIASED-FREESPACE {actual_freespace} - {self._free_space_reduction_bias}")
         return biased_freespace
 
     def dump_file_table(self, comment:str, to_log:bool=True) -> None:
         # write the file table into the log
         if len(self._log_file_table) <= 0:
-            m = f"LLFT$752 DUMP LOG-FILE-TABLE:  the table is empty  {comment}"
+            m = f"LLFT$758 DUMP LOG-FILE-TABLE:  the table is empty  {comment}"
             print(m)
             if to_log: self._log_a_line(m)
             return
 
-        m = f"+++  LOG FILE TABLE  Dump  +++++++++++  {comment}  ++++++++++++++++++++++++++  LLFT$757"
+        m = f"+++  LOG FILE TABLE  Dump  +++++++++++  {comment}  ++++++++++++++++++++++++++  LLFT$763"
         print(m)
         if to_log: self._log_a_line(m)
 
@@ -775,16 +781,16 @@ class LemLogFileTable:
                 else:
                     extant_flag = "REMOVED"
 
-                m = f"LLFT$778   {fname:<16}  {fsize} {extant_flag}"
+                m = f"LLFT$784   {fname:<16}  {fsize} {extant_flag}"
                 print(m)
                 if to_log: self._log_a_line(m)
 
             except Exception as ex:
-                m = f"LLFT$783 Error dumping log file table: ex={ex} str={str(ex)}"
+                m = f"LLFT$789 Error dumping log file table: ex={ex} str={str(ex)}"
                 print(m)
                 if to_log: self._log_a_line(m)
 
-        m = "+++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$787"
+        m = "+++  end of LOG FILE TABLE  +++++++++++++++++++++++++++++++++++++ LLFT$793"
         print(m)
         if to_log: self._log_a_line(m)
         m = ""
@@ -801,7 +807,7 @@ class LemLogFileTable:
 
     def Z_PAUSE(self, m1: str) -> None:
         global Z_PAUSE_ENABLED
-        print(f"Z_PAUSE LLFT$804 __++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++")
+        print(f"Z_PAUSE LLFT$810 __++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++")
         print(f"Z_PAUSE {m1}")
         if self._logs_directory is not None:
             freespace = get_actual_current_freespace(self._logs_directory)
@@ -811,15 +817,44 @@ class LemLogFileTable:
         diff = freespace - Z_ORIG_RAW_FREESPACE
         m2 = f" FSPACE DIFF {diff}         {freespace=}  {Z_ORIG_RAW_FREESPACE}"
         print(f"Z_PAUSE {m2}")
-        print(f"Z_PAUSE LLFT$814 __++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++")
+        print(f"Z_PAUSE LLFT$820 __++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++")
         print("")
         if Z_PAUSE_ENABLED:
             inp = input()
             if inp:
                 Z_PAUSE_ENABLED = False
 
+    def Z_redo_free_space_reduction_bias(self) -> None:
+        # Unit test only
+        # Update the freespace bias value after creating test logfiles
+        # in a unit test. This sets the bias to a new value that
+        # accommodates the lower actual files system freespace caused
+        # by the test logfiles using some of the actual freespace.
+        # This calc matches the calc done in __init__ when it determines
+        # the bias value.
+        new_bias = \
+            _calc_free_space_reduction_bias(self._logs_directory,
+                                            self._reduction_bias_parameter_value)
+        self._free_space_reduction_bias = new_bias
+        #
+        updated_biased_fs = self._get_biased_filesystem_freespace()
+        print(f"LLFT$841 Z_redo_free_space_reduction_bias  +++++===== UPDATED REDUCTION BIAS  ==========++++++++  {updated_biased_fs=}")
+
+
 
 ### SUPPORT  FUNCTIONS  #################################################
+
+def _calc_free_space_reduction_bias(logs_dir: str|None,
+                                    reduction_bias_val: int) -> int:
+    if logs_dir is not None:
+        current_freespace = get_actual_current_freespace(logs_dir)
+    else:
+        # unit test only
+        current_freespace = 0
+
+    free_space_reduction_bias = current_freespace + reduction_bias_val
+    return free_space_reduction_bias
+
 
 def is_3_digit_int(s:str) -> int | None:
     # Returns int(s) if s is a 3-digit number; else None.
@@ -848,7 +883,7 @@ def is_4_digit_int(s:str) -> int | None:
 def _log_file_filter(fname:str, ftype: str, fsize: int) -> int | None:
     # Returns None if the file is not chosen.
     # Returns the filename extension value (an int) if chosen
-    print(f"LLFT$851 _log_file_filter  fname='{fname}'  {fsize=}")
+    print(f"LLFT$886 _log_file_filter  fname='{fname}'  {fsize=}")
 
     if ftype != "f": return None
     #
@@ -860,7 +895,7 @@ def _log_file_filter(fname:str, ftype: str, fsize: int) -> int | None:
     #
     if fpart != "mws_log": return None
     ext_val = is_4_digit_int(ext_part)
-    print(f"LLFT$863   extension is_4_digit_int('{ext_part}') is {ext_val}")
+    print(f"LLFT$898   extension is_4_digit_int('{ext_part}') is {ext_val}")
     if ext_val is None: return None
     return ext_val
 
@@ -890,17 +925,17 @@ def _determine_starting_fname_extension_value(log_files_subdir: str) -> int:
     if not biggest_existing_extension_value:
         return DEFAULT_FNAME_STARTING_EXTENSION_VALUE
 
-    print(f"LLFT$893 {biggest_existing_extension_value=}")
+    print(f"LLFT$928 {biggest_existing_extension_value=}")
 
     if biggest_existing_extension_value is None:
         # Use a fake biggest if there are no extant logfiles
         biggest_existing_extension_value = DEFAULT_FNAME_STARTING_EXTENSION_VALUE
-        print(f"LLFT$898 USED DEFAULT TO FAKE THIS: {biggest_existing_extension_value=}")
+        print(f"LLFT$933 USED DEFAULT TO FAKE THIS: {biggest_existing_extension_value=}")
 
     new_extension_value = \
       _determine_new_starting_extension_value(biggest_existing_extension_value)
 
-    print(f"LLFT$903 {new_extension_value=}")
+    print(f"LLFT$938 {new_extension_value=}")
 
     return new_extension_value
 
@@ -912,12 +947,12 @@ def _determine_biggest_existing_log_fname_extension_value(log_files_subdir: str)
     # Return the int value of that file extension.
     # Returns 
     # gets (fname, ftype, fsize, file-extension-int-value)
-    print(f"LLFT$915  {log_files_subdir=!r}")
+    print(f"LLFT$950  {log_files_subdir=!r}")
     try:
         existing_logs_info = filter_dir_contents(log_files_subdir, _log_file_filter)
-        print(f"LLFT$918 _determine_biggest_existing_log_fname_extension_value fname_ext_values={existing_logs_info}")
+        print(f"LLFT$953 _determine_biggest_existing_log_fname_extension_value fname_ext_values={existing_logs_info}")
     except RuntimeError as ex:
-        print(f"LLFT$920 _determine_biggest_existing_log_fname_extension_value FAILED: ex={ex} {str(ex)}")
+        print(f"LLFT$955 _determine_biggest_existing_log_fname_extension_value FAILED: ex={ex} {str(ex)}")
         return None
 
     if len(existing_logs_info) == 0: 
@@ -925,7 +960,7 @@ def _determine_biggest_existing_log_fname_extension_value(log_files_subdir: str)
 
     biggest: int = max([fitem[3] for fitem in existing_logs_info])
 
-    print(f"LLFT$928 max _determine_biggest_existing_log_fname_extension_value is {biggest=}")
+    print(f"LLFT$963 max _determine_biggest_existing_log_fname_extension_value is {biggest=}")
 
     return biggest
 
@@ -942,7 +977,7 @@ def _determine_new_starting_extension_value(
     
     ###units = biggest_existing_extension_value - ((biggest_existing_extension_value // 10) * 10)
     units = biggest_existing_extension_value % 10
-    print(f"LLFT$945  {biggest_existing_extension_value=}  {units=}")
+    print(f"LLFT$980  {biggest_existing_extension_value=}  {units=}")
     
     # Pick an increment based on the lowest-order digit of the 
     # biggest previous file extension.
