@@ -19,7 +19,7 @@ class LemLogControl:
     _instance: "LemLogControl | None" = None
 
     @classmethod
-    def configure_logger(cls, logs_dir: str, log_parameters_selector:str) -> "LemLogControl":
+    def configure_logger(cls, logs_dir: str|None, log_parameters_selector:str) -> "LemLogControl":
         # logs_dir is None for unit testing: no LemLogFileTable gets created(??)
         if cls._instance is not None:
             m = "LEMLC$25 LOGGER IS ALREADY CONFIGURED!"
@@ -37,7 +37,8 @@ class LemLogControl:
         return cls._instance
 
 
-    def __init__(self, logs_dir: str, log_parameters_selector:str, validate:int) -> None:
+    def __init__(self, logs_dir: str|None, log_parameters_selector:str, validate:int) -> None:
+        # logs_dir is None only for unit testing: a fake LemLogFileTable is used
         if validate != VALIDATE:
             m = f"LEMLC$42 CALLED CTOR use get_instance()"
             raise RuntimeError(m)

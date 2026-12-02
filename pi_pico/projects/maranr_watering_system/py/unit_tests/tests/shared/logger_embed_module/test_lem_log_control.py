@@ -32,7 +32,7 @@ class LemTestContext():
 
         # Using None for logs_dir
         #@@@@@@@@@self._llc = LemLogControl.configure_logger(None)
-        self._llc = LemLogControl.configure_logger(None, self._log_parameters_selector)
+        self._llc = LemLogControl.configure_logger("/", self._log_parameters_selector)
         assert self._llc is not None
 
         zllft = ZLemLogFileTable()

@@ -96,7 +96,7 @@ def test_get_filesystem_space() -> None:
         assert free_diff >= 0, free_diff
 
     elif USING_PICO_HARDWARE:
-        got_total_space, got_free_space = get_filesystem_space()
+        got_total_space, got_free_space = get_filesystem_space("/")
         print(f"ZFSUT$100  {got_total_space=}  {got_free_space=}")
         # Pico: 256Mb(?)
         ###exp_min_total_space = 2_500_000

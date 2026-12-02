@@ -104,7 +104,7 @@ class LemLogFileTable:
     # A log file gets deleted (removed) if/when system file space
     # runs low.
 
-    def __init__(self, log_dir: str, log_parameters_selector:str) -> None:
+    def __init__(self, logs_dir: str|None, log_parameters_selector:str) -> None:
 
         ############################ OLD ##############################
         # Determine the limits to be used during this execution.
@@ -131,8 +131,8 @@ class LemLogFileTable:
         ############################ OLD above ##############################
 
         global Z_ORIG_RAW_FREESPACE
-        Z_ORIG_RAW_FREESPACE = get_actual_current_freespace(log_dir)
-
+        if logs_dir is not None:
+            Z_ORIG_RAW_FREESPACE = get_actual_current_freespace(logs_dir)
 
         # Get the parameters that control logging
         limit_vals = NEW_LOG_PARAMETERS_PROFILES.get(log_parameters_selector, None)
@@ -172,7 +172,12 @@ class LemLogFileTable:
         else:
             # Negative value means get the current freespace
             # and reduce it by this amount.
-            current_freespace = get_actual_current_freespace(log_dir)
+            if logs_dir is not None:
+                current_freespace = get_actual_current_freespace(logs_dir)
+            else:
+                # unit test only
+                current_freespace = 0
+
             self._free_space_reduction_bias = current_freespace + reduction_bias
             _ = self._get_biased_filesystem_freespace()
             m = f"LLFT$178 {self._free_space_reduction_bias=}  {reduction_bias=} "+\
@@ -190,7 +195,7 @@ class LemLogFileTable:
         #    removed to reclaim file space.
         # A logfile is added to the table when it is closed and
         # so replaced with a new 'currently-open logfile'.
-        # Arg log_dir is the full path of a directory in whic
+        # Arg logs_dir is the full path of a directory in whic
         # this class writes log files.
         # It can be specified as None, which makes the instance
         # a placeholder - typically that will be replaced 
@@ -206,7 +211,8 @@ class LemLogFileTable:
         # from doing any logging. Unit test can do this to 
         # prevent logging before it can install a 'fake' log table
         # by using Z_replace_log_file_table()
-        self._logs_directory: str = log_dir
+        # None means we are unit testing.
+        self._logs_directory: str|None = logs_dir
 
         # path of currently-open log file
         self._current_log_fpath: str = EMPTY_LOG_FPATH_MARKER_STG
@@ -441,8 +447,10 @@ class LemLogFileTable:
         # If we have already done that, then we'll have an existing
         # self._fname_next_ctr which tells us that we have already
         # opened (at least one) logfile.
-
-        _BEFORE = get_actual_current_freespace(self._logs_directory)
+        if self._logs_directory is not None:
+            _BEFORE = get_actual_current_freespace(self._logs_directory)
+        else:
+            _BEFORE = 0
         print(f"LLFT$446 ___________________ BEFORE OPENING FILE: {_BEFORE}")
 
         # This should never happen!
@@ -469,8 +477,10 @@ class LemLogFileTable:
 
         self.dump_file_table("from-LLFT$470")
         
-
-        _AFTER = get_actual_current_freespace(self._logs_directory)
+        if self._logs_directory is not None:
+            _AFTER = get_actual_current_freespace(self._logs_directory)
+        else:
+            _AFTER = 0
         _DIFF = _AFTER - _BEFORE
         print(f"LLFT$475 ___________________ AFTER OPENING FILE: {_DIFF=}:  {_AFTER} - {_BEFORE}")
 
@@ -721,7 +731,10 @@ class LemLogFileTable:
 
     def _get_biased_filesystem_freespace(self):
         # Returns a biased version of the actual filespace freespace.
-        actual_freespace = get_actual_current_freespace(self._logs_directory)
+        if self._logs_directory is not None:
+            actual_freespace = get_actual_current_freespace(self._logs_directory)
+        else:
+            actual_freespace = 0 # unit test only
         biased_freespace = actual_freespace - self._free_space_reduction_bias
         #print(f"LLFT$726 =============================================== "+\
         #        f">> {biased_freespace} <<<--BIASED-FREESPACE {actual_freespace} - {self._free_space_reduction_bias}")
@@ -783,7 +796,11 @@ class LemLogFileTable:
     def PAUSE(self, m1: str) -> str:
         print(f"PAUSE LLFT$937 __++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++__++")
         print(f"PAUSE {m1}")
-        freespace = get_actual_current_freespace(self._logs_directory)
+        if self._logs_directory is not None:
+            freespace = get_actual_current_freespace(self._logs_directory)
+        else:
+            print(f"PAUSE:  NO _logs_directory AVAILABLE - so we are unit testing(??!!)")
+            freespace = 0
         diff = freespace - Z_ORIG_RAW_FREESPACE
         m2 = f" FSPACE DIFF {diff}         {freespace=}  {Z_ORIG_RAW_FREESPACE}"
         print(f"PAUSE {m2}")
