@@ -123,11 +123,13 @@ def test_is_extant_path() -> None:
             ("/etc/hosts/", False),
             )
     elif USING_PICO_HARDWARE:
+        tests = (
             ("/", True),
             ("/_NO_SUCH_PATH", False),
             ("/tmp", False),
             ("/etc/hosts", False),
             ("/etc/hosts/", False),
+            )
     else:
         assert False, "unknown platform"
 
@@ -146,17 +148,19 @@ def test_is_extant_directory() -> None:
             ("/etc/hosts/", False),
             )
     elif USING_PICO_HARDWARE:
+        tests = (
             ("/", True),
             ("/_NO_SUCH_DIR", False),
             ("/tmp", False),
             ("/etc/hosts", False),
             ("/etc/hosts/", False),
+            )
     else:
         assert False, "unknown platform"
 
     for path, expected in tests:
         got = is_extant_directory(path)
-        assert got is expected
+        assert got is expected, "FAILED: {path=}  {expected=}  {got=}"
 
 
 
@@ -183,14 +187,14 @@ def test_list_dir_contents() -> None:
 
 def test_list_missing_dir_raises() -> None:
     """ list_dir_contents() on a directory that does not exist raises. """
-    print("TFUT$186: Next: listing a directory that does not exist, on purpose.")
-    print("TFUT$187: file_utils should print ONE error line and raise. That is expected.")
+    print("TFUT$190: Next: listing a directory that does not exist, on purpose.")
+    print("TFUT$191: file_utils should print ONE error line and raise. That is expected.")
     raised: Exception | None = None
     try:
         list_dir_contents(get_scratch_path("does_not_exist"))
     except Exception as ex:
         raised = ex
-    print("TFUT$193: (end of the expected error output)")
+    print("TFUT$197: (end of the expected error output)")
     assert raised is not None, "no exception was raised"
 
 
@@ -218,10 +222,10 @@ def test_remove_file() -> None:
         removed = remove_file(path)
         assert removed is True, removed
         assert not is_extant_path(path), "file is still there"
-        print("TFUT$221: Next: removing a file that does not exist, on purpose.")
-        print("TFUT$222: file_utils should print TWO error lines and return False. That is expected.")
+        print("TFUT$225: Next: removing a file that does not exist, on purpose.")
+        print("TFUT$226: file_utils should print TWO error lines and return False. That is expected.")
         removed_again = remove_file(path)
-        print("TFUT$224: (end of the expected error output)")
+        print("TFUT$228: (end of the expected error output)")
         assert removed_again is False, removed_again
     finally:
         remove_subdir(d)
@@ -246,14 +250,14 @@ def test_remove_subdir_removes_tree() -> None:
 def test_remove_subdir_missing_path_does_not_raise() -> None:
     """ remove_subdir() of a path that is not there does not raise
     (on the Pico it prints ONE error line then). """
-    print("TFUT$249: Next: removing a directory that does not exist, on purpose.")
-    print("TFUT$250: On the Pico file_utils prints ONE error line (none on CPython). That is expected.")
+    print("TFUT$253: Next: removing a directory that does not exist, on purpose.")
+    print("TFUT$254: On the Pico file_utils prints ONE error line (none on CPython). That is expected.")
     raised: Exception | None = None
     try:
         remove_subdir(get_scratch_path("does_not_exist"))
     except Exception as ex:
         raised = ex
-    print("TFUT$256: (end of the expected error output)")
+    print("TFUT$260: (end of the expected error output)")
     assert raised is None, raised
 
 """ Claude's comments: what this tests:

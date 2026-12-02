@@ -7,8 +7,10 @@ import os
 import errno
 
 from lib1.utils import format_number_with_commas
-from lib1.file_utils import makedirs
+from lib1.file_utils import makedirs, find_extant_parent_dir
 
+# Error messages (base strings)
+FSUT_FAILED_TO_FIND_EXTANT_DIRECTORY = "FAILED TO FIND EXTANT DIRECTORY"
 
 def _calculate_filesystem_space(statvfs_values: tuple[int,...]) -> tuple[int, int]:
     # WAS calculate_flash_space
@@ -43,14 +45,15 @@ def _calculate_filesystem_space(statvfs_values: tuple[int,...]) -> tuple[int, in
 #########
 #@@@@@@@@@@@@@@@@@@@@@@@@@
 def get_filesystem_space(dir_path: str) -> tuple[int,int]:
-    # Get filesystem statistics for the root directory.
-    # The same info is returned if dir_path=="/home/abc" and "/"
+    # Get filesystem statistics for the specified directory
+    # Actually, for its top-most parent directory:
+    # the same info is returned if dir_path=="/home/abc" and "/"
     # if home/abc is actually located on '/'.
     # This works on both Pico and CPython/linux, mac.
     # (Does not work on Windoze but so what).
     # Returns tuple (number of bytes):
     #   (total space on device, currently-available free space)
-    #print(f"FSUT$53 Using 'real' filespace info")
+    #print(f"FSUT$56 Using 'real' filespace info")
     # os.statvfs(...) returns a tuple:
     #  [0] f_bsize: File system block size Linux: 4096  Pico: 4096 (or 512)
     #  [1] f_frsize: Fragment size  Usu same as f_bsize
@@ -64,6 +67,12 @@ def get_filesystem_space(dir_path: str) -> tuple[int,int]:
     #  [9] f_namemax: Maximum filename length
     # See test_file_system_utils.py for more details.
 
+    extant_parent_dir = find_extant_parent_dir(dir_path)
+    if not extant_parent_dir:
+        m = f"FSUT$72 get_filesystem_space: {FSUT_FAILED_TO_FIND_EXTANT_DIRECTORY} for {dir_path=!r}"
+        print(m)
+        raise ValueError(m)
+
     statvfs_values = os.statvfs(dir_path)
 
     total_space, free_space = _calculate_filesystem_space(statvfs_values)
@@ -72,7 +81,12 @@ def get_filesystem_space(dir_path: str) -> tuple[int,int]:
 
 def get_actual_current_freespace(dir_path: str) -> int:
     # Returns the true file freespace. 2M on Pico, 1.x Tb on Linux
-    _total_space, current_freespace = get_filesystem_space(dir_path)
+    extant_parent_dir = find_extant_parent_dir(dir_path)
+    if not extant_parent_dir:
+        m = f"FSUT$86 get_actual_current_freespace: {FSUT_FAILED_TO_FIND_EXTANT_DIRECTORY} for {dir_path=!r}"
+        print(m)
+        raise ValueError(m)
+    _total_space, current_freespace = get_filesystem_space(extant_parent_dir)
     return current_freespace
 
 

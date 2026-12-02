@@ -188,10 +188,6 @@ def is_extant_directory(dir_path: str) -> bool:
     return (mode & 0xF000) == 0x4000
 
 
-
-
-
-
 def find_extant_parent_dir(path: str) -> str:
     # Given a path of a directory, find the first dir at that
     # directory or its parents that actually exists.
@@ -313,7 +309,7 @@ def remove_subdir_py3(path: str) -> None:
     except FileNotFoundError as ex:
         pass
     except Exception as ex:
-        print(f"FUTL$316 CANNOT REMOVE SUBDIR '{path}'  ex={ex}  {str(ex)}")
+        print(f"FUTL$312 CANNOT REMOVE SUBDIR '{path}'  ex={ex}  {str(ex)}")
 
 def remove_subdir_micropython(path: str) -> None:
     # Micropython version
@@ -336,20 +332,20 @@ def remove_subdir_micropython(path: str) -> None:
             pass # file not found
         else:
             # Handle cases where the path doesn't exist or permissions fail
-            print("FUTL$339 Failed to remove:", path)
+            print("FUTL$335 Failed to remove:", path)
 
 def remove_file(fpath: str) -> bool:
-    #print(f"FUTL$342 Remove file '{fpath}'")
+    #print(f"FUTL$338 Remove file '{fpath}'")
     try:
         os.remove(fpath)
         return True
     except OSError as ex:
-        m = f"FUTL$347 remove_file '{fpath}' FAILED. OSError={ex} {str(ex)}"
+        m = f"FUTL$343 remove_file '{fpath}' FAILED. OSError={ex} {str(ex)}"
         print(m)
-        m = f"FUTL$349 remove_file '{fpath}' FAILED. errno={ex.errno}"
+        m = f"FUTL$345 remove_file '{fpath}' FAILED. errno={ex.errno}"
         print(m)
     except Exception as ex:
-        m = f"FUTL$352 remove_file '{fpath}' FAILED. EX={ex} {str(ex)}"
+        m = f"FUTL$348 remove_file '{fpath}' FAILED. EX={ex} {str(ex)}"
         print(m)
     return False
 
