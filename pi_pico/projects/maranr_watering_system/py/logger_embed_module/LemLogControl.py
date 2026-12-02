@@ -40,7 +40,7 @@ class LemLogControl:
     def __init__(self, logs_dir: str|None, log_parameters_selector:str, validate:int) -> None:
         # logs_dir is None only for unit testing: a fake LemLogFileTable is used
         if validate != VALIDATE:
-            m = f"LEMLC$42 CALLED CTOR use get_instance()"
+            m = f"LEMLC$43 CALLED CTOR use get_instance()"
             raise RuntimeError(m)
 
 
@@ -78,9 +78,9 @@ class LemLogControl:
         # b/c LemLogger.__init__ might try to do logging -- 
         # we give it a reference to ourself, so it could call
         # our LOG() or log_one_line() methods.
-        print(f"LEMLC$80 ****** REGISTER OURSELF  ************")
+        print(f"LEMLC$81 ****** REGISTER OURSELF  ************")
         our_simplified_class_name = extract_simplified_classname(self)
-        print(f"LEMLC$82 {our_simplified_class_name=}")
+        print(f"LEMLC$83 {our_simplified_class_name=}")
         our_logging_enabled_initially = \
                 self._logging_enabled_overrides.get(our_simplified_class_name,
                                                      self._default_logging_enabled)
@@ -92,10 +92,10 @@ class LemLogControl:
 
     def close_all_logging(self) -> None:
         # close logging - program is terminating
-        print(f"LEMLC$94 CLOSE ALL LOGGING")
+        print(f"LEMLC$95 CLOSE ALL LOGGING")
         self._log_file_table.close_logging()
-        print(f"LEMLC$96 CLOSED LOGGING: DESTROY LemLogControl INSTANCE")
-        print(f"LEMLC$97 CLOSED LOGGING: DESTROY LemLogControl INSTANCE _____________=========================__________________________=====================")
+        print(f"LEMLC$97 CLOSED LOGGING: DESTROY LemLogControl INSTANCE")
+        print(f"LEMLC$98 CLOSED LOGGING: DESTROY LemLogControl INSTANCE _____________=========================__________________________=====================")
         self.__class__._instance = None
 
     def get_current_log_fpath(self) -> str:
@@ -132,30 +132,30 @@ class LemLogControl:
         # the subclass object, and the subclass is still in progress
         # with its construction. So we just use its simplified_class_name
         # instead.
-        ####self.LOG(f"LEMLC$134 register_user_class  obj is {obj_instance!r} ")
-        self.LOG(f"LEMLC$135 register_user_class  obj is {simplified_class_name!r} ")
+        ####self.LOG(f"LEMLC$135 register_user_class  obj is {obj_instance!r} ")
+        self.LOG(f"LEMLC$136 register_user_class  obj is {simplified_class_name!r} ")
 
         obj_module = self._get_module_for_object(obj_instance)
 
         if not obj_module:
-            m = f"LEMLC$140 No module found for the obj_instance. {simplified_class_name=!r}"
+            m = f"LEMLC$141 No module found for the obj_instance. {simplified_class_name=!r}"
             self.LOG(m)
             raise RuntimeError(m)
 
-        self.LOG(f"LEMLC$144 register_user_class {simplified_class_name=}")
+        self.LOG(f"LEMLC$145 register_user_class {simplified_class_name=}")
 
         # does this class have a logger assigned (yet)?
         logger = self._registry.get(simplified_class_name)
-        self.LOG(f"LEMLC$148 register_user_class logger of {simplified_class_name} is {logger}")
+        self.LOG(f"LEMLC$149 register_user_class logger of {simplified_class_name} is {logger}")
         if logger is None:
             logger = self._create_and_connect_a_logger(simplified_class_name)
 
             ### DON'T DO THESE: the obj is still being constructed in __init__, 
             ###    so str() and repr() may fail.
-            ### self.LOG(f"LEMLC$154 Registered new class for logging: obj_instance={str(obj_instance)}")
-            ### self.LOG(f"LEMLC$155 Registered new class for logging: {obj_instance=!r}")
-            self.LOG(f"LEMLC$156 Registered new class for logging: {simplified_class_name=!r}")
-            #self.LOG(f"LEMLC$157 Registered new class for logging: {logger=!r}")
+            ### self.LOG(f"LEMLC$155 Registered new class for logging: obj_instance={str(obj_instance)}")
+            ### self.LOG(f"LEMLC$156 Registered new class for logging: {obj_instance=!r}")
+            self.LOG(f"LEMLC$157 Registered new class for logging: {simplified_class_name=!r}")
+            #self.LOG(f"LEMLC$158 Registered new class for logging: {logger=!r}")
 
             # connect the object's class to its logger
             obj_module.log = logger.log
@@ -175,8 +175,8 @@ class LemLogControl:
         logger = LemLogger(self, simplified_class_name,
                                   logging_enabled_initially)
         self._registry[simplified_class_name] = logger
-        LOGLOG(f"LEMLC$177 Registered new class for logging: {simplified_class_name=!r}")
-        LOGLOG(f"LEMLC$178 Registered new class for logging: {logger=!r}")
+        LOGLOG(f"LEMLC$178 Registered new class for logging: {simplified_class_name=!r}")
+        LOGLOG(f"LEMLC$179 Registered new class for logging: {logger=!r}")
         return logger
 
 
@@ -185,16 +185,16 @@ class LemLogControl:
         LOGLOG = print
 
         obj_class = type(obj_instance)
-        LOGLOG(f"LEMLC$187 register_user_class  {obj_class=!r} ")
+        LOGLOG(f"LEMLC$188 register_user_class  {obj_class=!r} ")
 
         obj_module_name = getattr(obj_class, "__module__")
 
-        #LOGLOG(f"LEMLC$191  {obj_module_name=!r}")
+        #LOGLOG(f"LEMLC$192  {obj_module_name=!r}")
 
         obj_module = sys.modules.get(obj_module_name)
 
-        #LOGLOG(f"LEMLC$195  MODULE={obj_module!r}")
-        #LOGLOG(f"LEMLC$196  DIR={dir(obj_module)}")
+        #LOGLOG(f"LEMLC$196  MODULE={obj_module!r}")
+        #LOGLOG(f"LEMLC$197  DIR={dir(obj_module)}")
         return obj_module
 
 
@@ -236,11 +236,11 @@ class LemLogControl:
         """
 
         logger = self._registry.get(class_name)
-        m = f"LEMLC$238 enable_logging: logger is {logger}  {enabled=} {class_name=}"
+        m = f"LEMLC$239 enable_logging: logger is {logger}  {enabled=} {class_name=}"
         print(m)
         self.log_one_line(m)
         if logger is None:
-            m = f"LEMLC$242 logger is NONE for {class_name=}  {enabled=}"
+            m = f"LEMLC$243 logger is NONE for {class_name=}  {enabled=}"
             print(m)
             self.log_one_line(m)
             return False
@@ -262,7 +262,7 @@ class LemLogControl:
 
 
     def dump_registered_loggers(self) -> None:
-        m = "LEMLC$264  Classes registered in ElemLogControl:"
+        m = "LEMLC$265  Classes registered in ElemLogControl:"
         print(m)
         self.log_one_line(m)
         for k,v in self._registry.items():
@@ -289,15 +289,15 @@ def Z_replace_log_file_table(new_log_file_table: Any) -> None:
     # UNIT TEST ONLY: replace the LemLogFileTable with a fake
     # Raises if we already have an active LemLogFileTable obj
     if LemLogControl._instance is None:
-        raise RuntimeError(f"LEMLC$291 Z_replace_log_file_table LemLogControl._instance is None")
+        raise RuntimeError(f"LEMLC$292 Z_replace_log_file_table LemLogControl._instance is None")
     lemc = LemLogControl.get_instance()
     lft = lemc._log_file_table
     # Not allowed if 'real' logging has been done
     if isinstance(lft, LemLogFileTable):
         if lft.get_current_log_fpath() != EMPTY_LOG_FPATH_MARKER_STG:
-            raise RuntimeError(f"LEMLC$297 Z_replace_log_file_table LemLogControl already active: fpath={lft.get_current_log_fpath()}") 
+            raise RuntimeError(f"LEMLC$298 Z_replace_log_file_table LemLogControl already active: fpath={lft.get_current_log_fpath()}") 
         if lft.get_current_log_fsize() != 0:
-            raise RuntimeError(f"LEMLC$299 Z_replace_log_file_table LemLogControl already active: log-size={lft.get_current_log_fsize()}") 
+            raise RuntimeError(f"LEMLC$300 Z_replace_log_file_table LemLogControl already active: log-size={lft.get_current_log_fsize()}") 
     lemc._log_file_table = new_log_file_table
 
 

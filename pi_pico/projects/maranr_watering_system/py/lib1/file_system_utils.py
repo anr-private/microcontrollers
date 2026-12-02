@@ -50,7 +50,7 @@ def get_filesystem_space(dir_path: str) -> tuple[int,int]:
     # (Does not work on Windoze but so what).
     # Returns tuple (number of bytes):
     #   (total space on device, currently-available free space)
-    #print(f"FSUT$51 Using 'real' filespace info")
+    #print(f"FSUT$53 Using 'real' filespace info")
     # os.statvfs(...) returns a tuple:
     #  [0] f_bsize: File system block size Linux: 4096  Pico: 4096 (or 512)
     #  [1] f_frsize: Fragment size  Usu same as f_bsize

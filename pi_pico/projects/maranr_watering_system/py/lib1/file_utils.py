@@ -313,7 +313,7 @@ def remove_subdir_py3(path: str) -> None:
     except FileNotFoundError as ex:
         pass
     except Exception as ex:
-        print(f"FUTL$247 CANNOT REMOVE SUBDIR '{path}'  ex={ex}  {str(ex)}")
+        print(f"FUTL$316 CANNOT REMOVE SUBDIR '{path}'  ex={ex}  {str(ex)}")
 
 def remove_subdir_micropython(path: str) -> None:
     # Micropython version
@@ -336,20 +336,20 @@ def remove_subdir_micropython(path: str) -> None:
             pass # file not found
         else:
             # Handle cases where the path doesn't exist or permissions fail
-            print("FUTL$270 Failed to remove:", path)
+            print("FUTL$339 Failed to remove:", path)
 
 def remove_file(fpath: str) -> bool:
-    #print(f"FUTL$273 Remove file '{fpath}'")
+    #print(f"FUTL$342 Remove file '{fpath}'")
     try:
         os.remove(fpath)
         return True
     except OSError as ex:
-        m = f"FUTL$278 remove_file '{fpath}' FAILED. OSError={ex} {str(ex)}"
+        m = f"FUTL$347 remove_file '{fpath}' FAILED. OSError={ex} {str(ex)}"
         print(m)
-        m = f"FUTL$280 remove_file '{fpath}' FAILED. errno={ex.errno}"
+        m = f"FUTL$349 remove_file '{fpath}' FAILED. errno={ex.errno}"
         print(m)
     except Exception as ex:
-        m = f"FUTL$283 remove_file '{fpath}' FAILED. EX={ex} {str(ex)}"
+        m = f"FUTL$352 remove_file '{fpath}' FAILED. EX={ex} {str(ex)}"
         print(m)
     return False
 
